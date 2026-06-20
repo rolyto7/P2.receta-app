@@ -42,4 +42,5 @@ def create_app() -> Flask:
             "Reportes de recetas por categoria", 
             icon="fa-lemon-o", 
             category="Reportes")
+        
     return app
