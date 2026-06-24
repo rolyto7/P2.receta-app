@@ -2,152 +2,573 @@
 
 {% block content %}
 <div class="container py-4">
-    <!-- Hero/Welcome Store Banner -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="p-5 text-white rounded-3 shadow-sm position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
-                <!-- Decorative pattern -->
-                <div class="position-absolute end-0 bottom-0 opacity-10 text-white" style="font-size: 10rem; transform: translate(10%, 20%); pointer-events: none;">
-                    <i class="fa fa-shopping-cart"></i>
+    
+    <!-- Top Store Navigation Bar and Cart Trigger -->
+    <div class="row align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+        <div class="col-md-3">
+            <h4 class="fw-bold text-primary mb-0"><i class="fa fa-shopping-bag"></i> Shopping-PC</h4>
+        </div>
+        <div class="col-md-6 my-2 my-md-0">
+            <!-- Tabs Navigation Pills -->
+            <ul class="nav nav-pills justify-content-center" id="storeTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-bold py-2 px-3" id="inicio-tab" data-bs-toggle="tab" data-bs-target="#inicio-sec" type="button" role="tab" aria-controls="inicio" aria-selected="true">
+                        🏠 Inicio
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold py-2 px-3" id="productos-tab" data-bs-toggle="tab" data-bs-target="#productos-sec" type="button" role="tab" aria-controls="productos" aria-selected="false">
+                        💻 Productos
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold py-2 px-3" id="promociones-tab" data-bs-toggle="tab" data-bs-target="#promociones-sec" type="button" role="tab" aria-controls="promociones" aria-selected="false">
+                        🔥 Promociones
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold py-2 px-3" id="nosotros-tab" data-bs-toggle="tab" data-bs-target="#nosotros-sec" type="button" role="tab" aria-controls="nosotros" aria-selected="false">
+                        👥 Nosotros
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-3 text-end">
+            <!-- Cart Button Triggering Offcanvas -->
+            <button class="btn btn-success fw-bold py-2 px-3 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                <i class="fa fa-shopping-cart"></i> Carrito
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartBadgeCount">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container for Cart Actions -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
+        <div id="cartToast" class="toast align-items-center text-white bg-success border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-bold" id="toastMessage">
+                    🛒 ¡Producto agregado al carrito!
                 </div>
-                <div class="position-relative z-1">
-                    <span class="badge bg-warning text-dark mb-2 fw-bold text-uppercase">Shopping-PC Bolivia</span>
-                    <h1 class="display-5 fw-bold">💻 Tu Tienda de Hardware y Tecnología</h1>
-                    <p class="col-md-8 fs-5 text-white-50">Explora componentes de computadoras, procesadores de última generación, tarjetas gráficas de alto rendimiento y las mejores laptops.</p>
-                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
         </div>
     </div>
 
-    <div class="row g-4">
-        <!-- Sidebar - Categories -->
-        <div class="col-lg-3">
-            <div class="card shadow-sm border-0 rounded-3">
-                <div class="card-header bg-dark text-white fw-bold py-3">
-                    <i class="fa fa-filter"></i> Filtrar por Categoría
+    <!-- Tab Sections Container -->
+    <div class="tab-content" id="storeTabContent">
+        
+        <!-- SECTION 1: INICIO (HOME) -->
+        <div class="tab-pane fade show active" id="inicio-sec" role="tabpanel" aria-labelledby="inicio-tab">
+            <!-- Hero Promo Banner -->
+            <div class="p-5 text-white rounded-3 shadow-sm mb-4 position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+                <div class="position-absolute end-0 bottom-0 opacity-10 text-white" style="font-size: 11rem; transform: translate(10%, 20%); pointer-events: none;">
+                    <i class="fa fa-desktop"></i>
                 </div>
-                <div class="list-group list-group-flush">
-                    <a href="/tienda/" class="list-group-item list-group-item-action fw-semibold py-3 {% if not cat_id %}active{% endif %}">
-                        📁 Mostrar Todas
-                    </a>
-                    {% for cat in categorias %}
-                    <a href="/tienda/categoria/{{ cat.id }}" class="list-group-item list-group-item-action fw-semibold py-3 {% if cat_id == cat.id %}active{% endif %}">
-                        📁 {{ cat.nombre }}
-                    </a>
-                    {% endfor %}
-                </div>
-            </div>
-            <!-- Interactive customer help box -->
-            <div class="card mt-4 shadow-sm border-0 bg-light-blue rounded-3">
-                <div class="card-body">
-                    <h6 class="fw-bold text-primary"><i class="fa fa-phone"></i> ¿Necesitas Asistencia?</h6>
-                    <p class="text-muted small mb-0">Contáctate con nuestro soporte técnico de Shopping-PC al 777-12345 para cotizaciones a medida.</p>
+                <div class="position-relative z-1">
+                    <span class="badge bg-warning text-dark mb-2 fw-bold text-uppercase">Shopping-PC Bolivia</span>
+                    <h1 class="display-4 fw-bold">El Mejor Hardware del País</h1>
+                    <p class="col-md-8 fs-5 text-white-50">Encuentra los procesadores, tarjetas gráficas y ordenadores portátiles de mayor demanda con garantía total en Bolivia.</p>
+                    <button class="btn btn-warning fw-bold px-4 py-2 mt-2" onclick="document.getElementById('productos-tab').click()">🛠️ Ver Catálogo de Productos</button>
                 </div>
             </div>
-        </div>
 
-        <!-- Main Product Grid -->
-        <div class="col-lg-9">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="fw-bold mb-0 text-dark">🏷️ Catálogo: <span class="text-primary">{{ nombre_cat }}</span></h4>
-                <span class="badge bg-secondary py-2 px-3 fw-semibold">Productos encontrados: {{ productos|length }}</span>
+            <!-- Features Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3">
+                        <div class="text-primary mb-3"><i class="fa fa-shield fa-3x"></i></div>
+                        <h5 class="fw-bold">Garantía Real y Soporte</h5>
+                        <p class="text-muted small">Todos nuestros productos e importaciones cuentan con respaldo del fabricante y soporte local.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3">
+                        <div class="text-success mb-3"><i class="fa fa-truck fa-3x"></i></div>
+                        <h5 class="fw-bold">Envío a toda Bolivia</h5>
+                        <p class="text-muted small">Hacemos entregas a domicilio en La Paz, Cochabamba, Santa Cruz y envíos nacionales rápidos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3">
+                        <div class="text-warning mb-3"><i class="fa fa-credit-card fa-3x"></i></div>
+                        <h5 class="fw-bold">Precios Transparentes</h5>
+                        <p class="text-muted small">Nuestras tarifas están expresadas siempre en Bolivianos (Bs.) incluyendo facturación de ley.</p>
+                    </div>
+                </div>
             </div>
 
-            {% if productos %}
-            <div class="row g-4">
-                {% for p in productos %}
-                <div class="col-md-6 col-xl-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-3 product-card transition-all position-relative">
-                        <!-- Stock Status Badge -->
-                        <div class="position-absolute top-0 start-0 m-3 z-2">
-                            {% if p.stock > 10 %}
-                            <span class="badge bg-success shadow-sm">Stock Disponible</span>
-                            {% elif p.stock > 0 %}
-                            <span class="badge bg-warning text-dark shadow-sm">Pocas Unidades</span>
-                            {% else %}
-                            <span class="badge bg-danger shadow-sm">Agotado</span>
-                            {% endif %}
-                        </div>
-
-                        <!-- Card Image / Icon Area -->
-                        <div class="card-img-top bg-light py-5 text-center position-relative overflow-hidden" style="border-top-left-radius: .3rem; border-top-right-radius: .3rem;">
-                            <i class="fa fa-laptop fa-5x text-secondary opacity-50 py-3"></i>
-                        </div>
-
-                        <!-- Card Body -->
-                        <div class="card-body d-flex flex-column justify-content-between">
+            <!-- Featured Products Block -->
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h4 class="fw-bold text-dark mb-4"><i class="fa fa-star text-warning"></i> Algunos Productos Destacados</h4>
+                <div class="row g-4">
+                    <!-- Featured Product 1 -->
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm bg-light h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
                             <div>
-                                <span class="text-uppercase text-muted fw-bold" style="font-size: 0.75rem;">{{ p.categoria.nombre }}</span>
-                                <h5 class="card-title fw-bold text-dark mb-2 mt-1">{{ p.nombre }}</h5>
-                                <p class="card-text text-muted small text-truncate-2" style="height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
-                                    {{ p.descripcion or 'Sin descripción disponible.' }}
-                                </p>
+                                <h6 class="fw-bold text-dark mb-1">NVIDIA GeForce RTX 4090</h6>
+                                <p class="text-muted small">Tarjeta Gráfica ASUS ROG Strix de 24GB GDDR6X.</p>
                             </div>
-                            <div class="mt-3">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="text-success fw-bold fs-5">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
-                                    <small class="text-muted fw-semibold">Stock: {{ p.stock }} uds</small>
-                                </div>
-                                <button class="btn btn-primary w-100 fw-bold d-flex align-items-center justify-content-center gap-2 py-2" onclick="simulatePurchase('{{ p.nombre }}', '{{ p.precio }}')">
-                                    <i class="fa fa-shopping-cart"></i> Simular Compra
-                                </button>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="text-success fw-bold">Bs. 22,000.00</span>
+                                <button class="btn btn-sm btn-primary fw-bold" onclick="addToCart('rtx4090', 'NVIDIA GeForce RTX 4090', 22000.00)"><i class="fa fa-plus"></i> Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Featured Product 2 -->
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm bg-light h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Intel Core i9-14900K</h6>
+                                <p class="text-muted small">Procesador LGA1700 de 24 núcleos hasta 6.0 GHz.</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="text-success fw-bold">Bs. 5,800.00</span>
+                                <button class="btn btn-sm btn-primary fw-bold" onclick="addToCart('i9-14900k', 'Intel Core i9-14900K', 5800.00)"><i class="fa fa-plus"></i> Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Featured Product 3 -->
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm bg-light h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Asus ROG Zephyrus G14</h6>
+                                <p class="text-muted small">Laptop Gamer Ryzen 9 con gráfica RTX 4070.</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="text-success fw-bold">Bs. 18,500.00</span>
+                                <button class="btn btn-sm btn-primary fw-bold" onclick="addToCart('g14', 'Asus ROG Zephyrus G14', 18500.00)"><i class="fa fa-plus"></i> Agregar</button>
                             </div>
                         </div>
                     </div>
                 </div>
-                {% endfor %}
             </div>
-            {% else %}
-            <div class="card border-0 shadow-sm p-5 text-center rounded-3">
-                <i class="fa fa-search fa-3x text-muted mb-3"></i>
-                <h5 class="fw-bold text-muted">No hay productos en esta categoría</h5>
-                <p class="text-muted mb-0">Por favor, selecciona otra categoría o vuelve a ver todo el catálogo.</p>
+        </div>
+
+        <!-- SECTION 2: PRODUCT CATALOG -->
+        <div class="tab-pane fade" id="productos-sec" role="tabpanel" aria-labelledby="productos-tab">
+            <div class="row g-4">
+                <!-- Sidebar - Categories Filter -->
+                <div class="col-lg-3">
+                    <div class="card shadow-sm border-0 rounded-3">
+                        <div class="card-header bg-dark text-white fw-bold py-3">
+                            <i class="fa fa-filter"></i> Filtrar Categoría
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <a href="/tienda/" class="list-group-item list-group-item-action fw-semibold py-3 {% if not cat_id %}active{% endif %}">
+                                📁 Mostrar Todas
+                            </a>
+                            {% for cat in categorias %}
+                            <a href="/tienda/categoria/{{ cat.id }}" class="list-group-item list-group-item-action fw-semibold py-3 {% if cat_id == cat.id %}active{% endif %}">
+                                📁 {{ cat.nombre }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0 text-dark">🏷️ Catálogo: <span class="text-primary">{{ nombre_cat }}</span></h4>
+                        <span class="badge bg-secondary py-2 px-3 fw-semibold">Productos: {{ productos|length }}</span>
+                    </div>
+
+                    {% if productos %}
+                    <div class="row g-4">
+                        {% for p in productos %}
+                        <div class="col-md-6 col-xl-4">
+                            <div class="card h-100 border-0 shadow-sm rounded-3 product-card transition-all position-relative">
+                                <!-- Stock Level Badge -->
+                                <div class="position-absolute top-0 start-0 m-3 z-2">
+                                    {% if p.stock > 10 %}
+                                    <span class="badge bg-success shadow-sm">Stock Disponible</span>
+                                    {% elif p.stock > 0 %}
+                                    <span class="badge bg-warning text-dark shadow-sm">Pocas Unidades</span>
+                                    {% else %}
+                                    <span class="badge bg-danger shadow-sm">Agotado</span>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Image / Icon Area -->
+                                <div class="card-img-top bg-light py-5 text-center position-relative overflow-hidden" style="border-top-left-radius: .3rem; border-top-right-radius: .3rem;">
+                                    <i class="fa fa-laptop fa-5x text-secondary opacity-50 py-2"></i>
+                                </div>
+
+                                <!-- Card Body -->
+                                <div class="card-body d-flex flex-column justify-content-between">
+                                    <div>
+                                        <span class="text-uppercase text-muted fw-bold" style="font-size: 0.75rem;">{{ p.categoria.nombre }}</span>
+                                        <h5 class="card-title fw-bold text-dark mb-2 mt-1">{{ p.nombre }}</h5>
+                                        <p class="card-text text-muted small text-truncate-2" style="height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                                            {{ p.descripcion or 'Sin descripción disponible.' }}
+                                        </p>
+                                    </div>
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="text-success fw-bold fs-5">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
+                                            <small class="text-muted fw-semibold">Stock: {{ p.stock }} uds</small>
+                                        </div>
+                                        <button class="btn btn-primary w-100 fw-bold d-flex align-items-center justify-content-center gap-2 py-2" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                            <i class="fa fa-shopping-cart"></i> Añadir al Carrito
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="card border-0 shadow-sm p-5 text-center rounded-3">
+                        <i class="fa fa-search fa-3x text-muted mb-3"></i>
+                        <h5 class="fw-bold text-muted">No hay productos en esta categoría</h5>
+                        <p class="text-muted mb-0">Por favor, selecciona otra categoría o vuelve a ver todo el catálogo.</p>
+                    </div>
+                    {% endif %}
+                </div>
             </div>
-            {% endif %}
+        </div>
+
+        <!-- SECTION 3: PROMOCIONES (PROMOTIONS) -->
+        <div class="tab-pane fade" id="promociones-sec" role="tabpanel" aria-labelledby="promociones-tab">
+            <div class="row g-4">
+                <!-- Promo 1 -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm bg-light rounded-3 p-4 d-flex flex-row align-items-center gap-4">
+                        <div class="text-warning"><i class="fa fa-gift fa-4x"></i></div>
+                        <div>
+                            <span class="badge bg-danger text-uppercase fw-bold mb-2">PROMO GAMER</span>
+                            <h5 class="fw-bold mb-1">Combo Gamer ROG Strix</h5>
+                            <p class="text-muted small mb-3">Llevate una Laptop Gamer Zephyrus + Teclado Corsair y obten un 10% de descuento automático en tu carrito virtual.</p>
+                            <button class="btn btn-sm btn-outline-danger fw-bold" onclick="document.getElementById('productos-tab').click()">Ver Productos</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Promo 2 -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm bg-light rounded-3 p-4 d-flex flex-row align-items-center gap-4">
+                        <div class="text-success"><i class="fa fa-paper-plane fa-4x"></i></div>
+                        <div>
+                            <span class="badge bg-success text-uppercase fw-bold mb-2">ENVÍO GRATIS</span>
+                            <h5 class="fw-bold mb-1">Despacho Gratuito a Capitales</h5>
+                            <p class="text-muted small mb-3">Por compras mayores a Bs. 10,000.00 simulamos el costo de tu envío nacional de forma 100% gratuita.</p>
+                            <button class="btn btn-sm btn-outline-success fw-bold" onclick="document.getElementById('productos-tab').click()">Ver Productos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: SOBRE NOSOTROS (ABOUT US) -->
+        <div class="tab-pane fade" id="nosotros-sec" role="tabpanel" aria-labelledby="nosotros-tab">
+            <div class="card border-0 shadow-sm rounded-3 p-4 mb-4">
+                <h4 class="fw-bold text-primary mb-3">👥 ¿Quiénes Somos?</h4>
+                <p class="text-justify">
+                    <strong>Shopping-PC</strong> es una empresa especializada en la distribución e importación de hardware informático y tecnología de alto rendimiento en Bolivia. Nos enfocamos en proveer procesadores, placas madre, tarjetas gráficas, sistemas de refrigeración y computadoras portátiles para entusiastas de los videojuegos y profesionales que requieren el máximo rendimiento tecnológico en su trabajo diario.
+                </p>
+                <hr>
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h5 class="fw-bold"><i class="fa fa-eye"></i> Nuestra Visión</h5>
+                        <p class="text-muted small text-justify">Consolidarnos como el proveedor líder y de mayor confianza en hardware para PCs de escritorio y laptops en todo el territorio nacional boliviano, ofreciendo garantía real y excelente asesoramiento de venta.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="fw-bold"><i class="fa fa-bullseye"></i> Nuestra Misión</h5>
+                        <p class="text-muted small text-justify">Facilitar el acceso a componentes tecnológicos de vanguardia mundial con precios justos expresados en moneda nacional (Bs.), apoyando el crecimiento de la comunidad de creadores y desarrolladores en Bolivia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SIDEBAR OFFCANVAS: SHOPPING CART -->
+<div class="offcanvas offcanvas-end border-0 shadow-lg" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px; z-index: 1060;">
+    <div class="offcanvas-header bg-dark text-white py-3">
+        <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">🛒 Carrito de Compras</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
+        <!-- Cart Items List Container -->
+        <div class="overflow-y-auto flex-grow-1" id="cartItemsList" style="max-height: 70vh;">
+            <p class="text-center text-muted my-5">El carrito está vacío.</p>
+        </div>
+        <!-- Summary and Order Placement -->
+        <div class="border-top pt-3 mt-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fs-5 fw-bold text-dark">Subtotal:</span>
+                <span class="fs-4 fw-bold text-success" id="cartTotalVal">Bs. 0.00</span>
+            </div>
+            <button class="btn btn-success w-100 fw-bold py-2 fs-5" id="btnCheckout" onclick="openCheckoutModal()" disabled>
+                <i class="fa fa-check"></i> Finalizar Compra
+            </button>
         </div>
     </div>
 </div>
 
-<!-- Simulated Purchase Modal -->
-<div class="modal fade" id="purchaseModal" tabindex="-1" aria-labelledby="purchaseModalLabel" aria-hidden="true">
+<!-- CHECKOUT DETAILS MODAL -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true" style="z-index: 1070;">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg">
             <div class="modal-header bg-success text-white">
-                <h5 class="modal-title fw-bold" id="purchaseModalLabel"><i class="fa fa-check-circle"></i> Compra Simulada con Éxito</h5>
+                <h5 class="modal-title fw-bold" id="checkoutModalLabel"><i class="fa fa-shopping-bag"></i> Registrar Pedido Simulado</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body text-center p-4">
-                <div class="text-success mb-3" style="font-size: 4rem;">
-                    <i class="fa fa-shopping-basket"></i>
+            <div class="modal-body p-4">
+                <form id="checkoutForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre Completo</label>
+                        <input type="text" class="form-control" id="custName" placeholder="Juan Perez" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="custEmail" placeholder="juan@gmail.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Dirección de Despacho</label>
+                        <input type="text" class="form-control" id="custAddress" placeholder="Calle Murillo #456, La Paz" required>
+                    </div>
+                    <div class="bg-light p-3 rounded mb-3 border text-center">
+                        <span class="text-muted fw-semibold">Monto Total a Pagar:</span>
+                        <h3 class="fw-bold text-success mt-1 mb-0" id="checkoutTotalVal">Bs. 0.00</h3>
+                    </div>
+                    <button type="button" class="btn btn-success w-100 fw-bold py-2" onclick="processCheckout()">Confirmar Compra</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SUCCESS RECEIPT MODAL -->
+<div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true" style="z-index: 1080;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold" id="receiptModalLabel"><i class="fa fa-file-text-o"></i> Detalle de Factura de Compra</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center mb-4">
+                    <div class="text-success fs-1"><i class="fa fa-check-circle"></i></div>
+                    <h5 class="fw-bold text-dark mt-2">¡Simulación de Pedido Completada!</h5>
+                    <span class="text-muted small">Shopping-PC Bolivia</span>
                 </div>
-                <h4 class="fw-bold text-dark mb-2" id="modalProductName">Nombre Producto</h4>
-                <p class="text-muted">Se ha simulado el procesamiento de tu orden correctamente en el carrito de Shopping-PC.</p>
-                <div class="bg-light p-3 rounded mb-3 border">
-                    <span class="text-muted fw-semibold">Monto Facturado:</span>
-                    <h3 class="fw-bold text-success mt-1 mb-0" id="modalProductPrice">Bs. 0.00</h3>
+                <div class="border-top border-bottom py-3 mb-3">
+                    <div class="row">
+                        <div class="col-6 fw-bold">Nro Factura:</div>
+                        <div class="col-6 text-end text-muted" id="receiptInvoiceNum">#INV-0000</div>
+                        <div class="col-6 fw-bold">Cliente:</div>
+                        <div class="col-6 text-end text-muted" id="receiptClientName">Juan Perez</div>
+                        <div class="col-6 fw-bold">Email:</div>
+                        <div class="col-6 text-end text-muted" id="receiptClientEmail">juan@gmail.com</div>
+                    </div>
                 </div>
-                <div class="alert alert-info text-start small mb-0">
-                    <i class="fa fa-info-circle"></i> <strong>Nota:</strong> Esta es una simulación del proceso de e-commerce integrada para la parte web del cliente.
+                <h6 class="fw-bold">Detalle de Compra:</h6>
+                <div id="receiptItems" class="mb-3"></div>
+                <div class="bg-success text-white p-3 rounded text-center">
+                    <span class="small opacity-75">Monto Total Facturado:</span>
+                    <h3 class="fw-bold mt-1 mb-0" id="receiptTotalVal">Bs. 0.00</h3>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Seguir Comprando</button>
+                <button type="button" class="btn btn-primary fw-bold" data-bs-dismiss="modal" onclick="clearCart()">Aceptar</button>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-    // Simulate purchase function to open the modal dynamically
-    function simulatePurchase(name, price) {
-        document.getElementById('modalProductName').innerText = name;
+    // LocalStorage Key for Cart Persistence
+    const CART_KEY = "shopping_pc_cart";
+
+    // Load Cart from localStorage or init empty
+    let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+
+    document.addEventListener("DOMContentLoaded", function() {
+        // Render Cart Badge and list on startup
+        updateCartUI();
+
+        // Check if query parameter has active tab (e.g. category view)
+        const urlParams = new URLSearchParams(window.location.search);
+        if (window.location.pathname.includes('/categoria/') || urlParams.has('cat_id') || window.location.search.includes('categoria')) {
+            document.getElementById('productos-tab').click();
+        }
+    });
+
+    // Add Product to Cart
+    function addToCart(id, name, price) {
+        const parsedPrice = parseFloat(price);
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: id,
+                name: name,
+                price: parsedPrice,
+                quantity: 1
+            });
+        }
+
+        // Save and Update UI
+        saveCart();
+        updateCartUI();
+
+        // Display sleek Bootstrap Toast alert
+        showToast(`🛒 ¡"${name}" añadido al carrito!`);
+    }
+
+    // Save Cart to localStorage
+    function saveCart() {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    // Update Cart numbers and items list
+    function updateCartUI() {
+        const badge = document.getElementById('cartBadgeCount');
+        const itemsList = document.getElementById('cartItemsList');
+        const totalText = document.getElementById('cartTotalVal');
+        const checkoutBtn = document.getElementById('btnCheckout');
+
+        // Total quantity of items in cart
+        const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+        badge.innerText = totalQty;
+
+        // Calculate total amount in Bolivianos
+        const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        totalText.innerText = `Bs. ${totalAmount.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+        // Enable or disable Checkout Button
+        checkoutBtn.disabled = cart.length === 0;
+
+        // Render Cart Items
+        if (cart.length === 0) {
+            itemsList.innerHTML = '<p class="text-center text-muted my-5">El carrito está vacío.</p>';
+            return;
+        }
+
+        let html = '';
+        cart.forEach(item => {
+            const itemSubtotal = item.price * item.quantity;
+            html += `
+                <div class="card border-0 bg-light rounded p-2 mb-2 d-flex flex-row align-items-center justify-content-between shadow-sm">
+                    <div style="width: 60%;">
+                        <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.9rem;">${item.name}</h6>
+                        <span class="text-success fw-bold small">Bs. ${item.price.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-sm btn-outline-secondary py-0 px-2 fw-bold" onclick="changeQuantity('${item.id}', -1)">-</button>
+                        <span class="fw-bold" style="font-size: 0.9rem;">${item.quantity}</span>
+                        <button class="btn btn-sm btn-outline-secondary py-0 px-2 fw-bold" onclick="changeQuantity('${item.id}', 1)">+</button>
+                        <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="removeItem('${item.id}')"><i class="fa fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+        });
+        itemsList.innerHTML = html;
+    }
+
+    // Change Item Quantity
+    function changeQuantity(id, delta) {
+        const item = cart.find(item => item.id === id);
+        if (item) {
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(item => item.id !== id);
+            }
+            saveCart();
+            updateCartUI();
+        }
+    }
+
+    // Remove Item from Cart
+    function removeItem(id) {
+        cart = cart.filter(item => item.id !== id);
+        saveCart();
+        updateCartUI();
+    }
+
+    // Open Checkout Modal
+    function openCheckoutModal() {
+        // Hide Offcanvas Cart first
+        const offcanvasEl = document.getElementById('cartOffcanvas');
+        const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+        offcanvas.hide();
+
+        // Calculate checkout total
+        const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        document.getElementById('checkoutTotalVal').innerText = `Bs. ${totalAmount.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+        // Open Checkout Modal
+        setTimeout(() => {
+            var myModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+            myModal.show();
+        }, 300);
+    }
+
+    // Process Checkout and Show Receipt Invoice
+    function processCheckout() {
+        const nameInput = document.getElementById('custName').value.trim();
+        const emailInput = document.getElementById('custEmail').value.trim();
+        const addressInput = document.getElementById('custAddress').value.trim();
+
+        if (!nameInput || !emailInput || !addressInput) {
+            alert("Por favor rellene todos los campos de cliente.");
+            return;
+        }
+
+        // Hide Checkout Modal
+        const checkoutModalEl = document.getElementById('checkoutModal');
+        const checkoutModal = bootstrap.Modal.getInstance(checkoutModalEl);
+        checkoutModal.hide();
+
+        // Generate Invoice details
+        const invoiceNum = `INV-BO-${Math.floor(100000 + Math.random() * 900000)}`;
+        document.getElementById('receiptInvoiceNum').innerText = invoiceNum;
+        document.getElementById('receiptClientName').innerText = nameInput;
+        document.getElementById('receiptClientEmail').innerText = emailInput;
+
+        // Render Invoice Receipt items
+        let itemsHtml = '';
+        let totalAmount = 0;
+        cart.forEach(item => {
+            const subtotal = item.price * item.quantity;
+            totalAmount += subtotal;
+            itemsHtml += `
+                <div class="d-flex justify-content-between align-items-center mb-1 small text-muted">
+                    <span>${item.quantity}x ${item.name}</span>
+                    <span>Bs. ${subtotal.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
+                </div>
+            `;
+        });
+        document.getElementById('receiptItems').innerHTML = itemsHtml;
         
-        const floatPrice = parseFloat(price);
-        document.getElementById('modalProductPrice').innerText = `Bs. ${floatPrice.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-        
-        // Open Modal
-        var myModal = new bootstrap.Modal(document.getElementById('purchaseModal'));
-        myModal.show();
+        const totalString = `Bs. ${totalAmount.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        document.getElementById('receiptTotalVal').innerText = totalString;
+        document.getElementById('receiptTotalVal').innerText = totalString;
+
+        // Open Receipt Modal
+        setTimeout(() => {
+            var myModal = new bootstrap.Modal(document.getElementById('receiptModal'));
+            myModal.show();
+        }, 300);
+    }
+
+    // Clear Cart and close receipt
+    function clearCart() {
+        cart = [];
+        saveCart();
+        updateCartUI();
+        document.getElementById('checkoutForm').reset();
+    }
+
+    // Display Toasts dynamically
+    function showToast(message) {
+        document.getElementById('toastMessage').innerText = message;
+        var toastEl = document.getElementById('cartToast');
+        var toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+        toast.show();
     }
 </script>
 
@@ -168,6 +589,18 @@
     }
     .text-justify {
         text-align: justify;
+    }
+    .kpi-card {
+        transition: transform 0.2s ease-in-out;
+    }
+    .kpi-card:hover {
+        transform: translateY(-4px);
+    }
+    .text-truncate-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
 </style>
 {% endblock %}
