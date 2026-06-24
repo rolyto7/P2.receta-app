@@ -35,10 +35,10 @@
             <div class="card border-0 shadow-sm rounded-3 kpi-card bg-success text-white p-3 d-flex flex-row align-items-center justify-content-between">
                 <div>
                     <h6 class="text-white-50 text-uppercase fw-semibold mb-1" style="font-size: 0.8rem;">Facturación Total</h6>
-                    <h3 class="fw-bold mb-0" id="kpiSales">$6,180.00</h3>
+                    <h3 class="fw-bold mb-0" id="kpiSales">Bs. 6,180.00</h3>
                 </div>
                 <div class="kpi-icon bg-white bg-opacity-25 rounded-circle p-3">
-                    <i class="fa fa-dollar fa-2x"></i>
+                    <i class="fa fa-money fa-2x"></i>
                 </div>
             </div>
         </div>
@@ -59,11 +59,11 @@
     <!-- Main Grid Row 1 (Two Columns) -->
     <div class="row g-4 mb-4">
         
-        <!-- Card 1: Stock by Category -->
+        <!-- Card 1: Stock by Category (Vertical Bar Chart) -->
         <div class="col-lg-6" id="stock-card">
             <div class="card shadow-sm border-0 h-100 rounded-3 dashboard-card">
                 <div class="card-header bg-primary text-white py-3">
-                    <h5 class="mb-0 fw-bold"><i class="fa fa-laptop"></i> 1. Stock Físico por Categoría</h5>
+                    <h5 class="mb-0 fw-bold"><i class="fa fa-laptop"></i> 1. Stock Físico por Categoría (Barras)</h5>
                 </div>
                 <div class="card-body d-flex flex-column justify-content-between">
                     <!-- Chart Upper Section -->
@@ -93,11 +93,11 @@
             </div>
         </div>
 
-        <!-- Card 2: Sales by Client -->
+        <!-- Card 2: Sales by Client (Doughnut Chart) -->
         <div class="col-lg-6" id="sales-card">
             <div class="card shadow-sm border-0 h-100 rounded-3 dashboard-card">
                 <div class="card-header bg-success text-white py-3">
-                    <h5 class="mb-0 fw-bold"><i class="fa fa-money"></i> 2. Ventas Totales por Cliente</h5>
+                    <h5 class="mb-0 fw-bold"><i class="fa fa-pie-chart"></i> 2. Ventas Totales por Cliente (Dona)</h5>
                 </div>
                 <div class="card-body d-flex flex-column justify-content-between">
                     <!-- Chart Upper Section -->
@@ -129,18 +129,18 @@
 
     </div>
 
-    <!-- Main Grid Row 2 (Full Width Column) -->
+    <!-- Main Grid Row 2 (Full Width Column - Line Chart) -->
     <div class="row g-4">
         
-        <!-- Card 3: Top Products -->
+        <!-- Card 3: Top Products (Line Chart with Gradient Fill) -->
         <div class="col-12" id="products-card">
             <div class="card shadow-sm border-0 rounded-3 dashboard-card">
                 <div class="card-header bg-warning text-dark py-3">
-                    <h5 class="mb-0 fw-bold"><i class="fa fa-fire"></i> 3. Top 5 Productos más Vendidos</h5>
+                    <h5 class="mb-0 fw-bold"><i class="fa fa-line-chart"></i> 3. Top 5 Productos más Vendidos (Tendencia de Línea)</h5>
                 </div>
                 <div class="card-body">
                     <div class="row g-4">
-                        <!-- Left Side: Horizontal Bar Chart -->
+                        <!-- Left Side: Line Chart -->
                         <div class="col-lg-7">
                             <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center h-100" style="min-height: 300px;">
                                 <canvas id="productsChart" style="max-height: 280px; width: 100%;"></canvas>
@@ -199,7 +199,7 @@
     document.addEventListener("DOMContentLoaded", function() {
         // Set dynamic KPI text values
         document.getElementById('kpiStock').innerText = `${totalStock} Uds`;
-        document.getElementById('kpiSales').innerText = `$${totalSales.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        document.getElementById('kpiSales').innerText = `Bs. ${totalSales.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
 
         // Initialize Tables & Reports text
         renderStockData();
@@ -244,7 +244,7 @@
             tbody.innerHTML += `
                 <tr>
                     <td class="text-start fw-semibold">${label}</td>
-                    <td class="text-end text-success fw-semibold">$${val.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                    <td class="text-end text-success fw-semibold">Bs. ${val.toLocaleString('es-BO', {minimumFractionDigits: 2})}</td>
                     <td class="fw-bold text-success">${pct}%</td>
                 </tr>
             `;
@@ -253,7 +253,7 @@
         // Professional description in the lower block
         let maxVal = Math.max(...salesValues);
         let maxClient = salesLabels[salesValues.indexOf(maxVal)];
-        let report = `Las ventas consolidadas acumulan un monto bruto de <strong>$${totalSales.toLocaleString('en-US', {minimumFractionDigits: 2})}</strong>. El cliente principal <strong>${maxClient}</strong> representa el <strong>${((maxVal / totalSales) * 100).toFixed(1)}%</strong> de la facturación histórica. Se observa una sólida distribución del volumen facturado entre clientes corporativos, garantizando flujos de caja estables.`;
+        let report = `Las ventas consolidadas acumulan un monto bruto de <strong>Bs. ${totalSales.toLocaleString('es-BO', {minimumFractionDigits: 2})}</strong>. El cliente principal <strong>${maxClient}</strong> representa el <strong>${((maxVal / totalSales) * 100).toFixed(1)}%</strong> de la facturación histórica. Se observa una sólida distribución del volumen facturado entre clientes corporativos, garantizando flujos de caja estables.`;
         document.getElementById('reportSalesText').innerHTML = report;
     }
 
@@ -283,7 +283,7 @@
     function initStockChart() {
         const ctx = document.getElementById('stockChart').getContext('2d');
         new Chart(ctx, {
-            type: 'bar',
+            type: 'bar', // Vertical Bar
             data: {
                 labels: stockLabels,
                 datasets: [{
@@ -345,7 +345,7 @@
     function initSalesChart() {
         const ctx = document.getElementById('salesChart').getContext('2d');
         new Chart(ctx, {
-            type: 'doughnut',
+            type: 'doughnut', // Doughnut Chart
             data: {
                 labels: salesLabels,
                 datasets: [{
@@ -368,7 +368,7 @@
                             label: function(context) {
                                 const val = context.raw;
                                 const pct = ((val / totalSales) * 100).toFixed(1);
-                                return ` Ventas: $${val.toFixed(2)} (${pct}%)`;
+                                return ` Ventas: Bs. ${val.toLocaleString('es-BO', {minimumFractionDigits: 2})} (${pct}%)`;
                             }
                         }
                     },
@@ -390,20 +390,32 @@
 
     function initProductsChart() {
         const ctx = document.getElementById('productsChart').getContext('2d');
+        
+        // Define line gradient background
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(243, 156, 18, 0.6)');
+        gradient.addColorStop(1, 'rgba(243, 156, 18, 0.05)');
+
         new Chart(ctx, {
-            type: 'bar',
+            type: 'line', // Beautiful curved Line Chart
             data: {
                 labels: productsLabels,
                 datasets: [{
                     label: 'Unidades Vendidas',
                     data: productsValues,
-                    backgroundColor: 'rgba(243, 156, 18, 0.75)',
                     borderColor: 'rgba(230, 126, 34, 1)',
-                    borderWidth: 1.5
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4, // Curvature
+                    pointBackgroundColor: 'rgba(230, 126, 34, 1)',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8
                 }]
             },
             options: {
-                indexAxis: 'y',
                 responsive: true,
                 plugins: {
                     legend: { display: false },
@@ -418,8 +430,9 @@
                     },
                     datalabels: {
                         anchor: 'end',
-                        align: 'right',
+                        align: 'top',
                         color: '#212529',
+                        offset: 4,
                         font: {
                             weight: 'bold',
                             size: 10
@@ -431,7 +444,7 @@
                     }
                 },
                 scales: {
-                    x: {
+                    y: {
                         beginAtZero: true,
                         grace: '15%',
                         ticks: { precision: 0 }
