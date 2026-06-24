@@ -10,263 +10,568 @@
 <!-- SweetAlert2 for Premium Popups -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<div class="cyber-storefront animate__animated animate__fadeIn">
-    
-    <!-- 1. CYBERPUERTA UTILITY TOP BAR -->
-    <div class="bg-light border-bottom py-1 small text-muted">
-        <div class="container d-flex justify-content-between align-items-center">
-            <div>
-                <span class="me-3"><i class="fa fa-phone text-primary"></i> Ventas: <strong>777-12345</strong></span>
-                <span><i class="fa fa-clock-o"></i> Lun-Vie 9:00 - 18:30</span>
-            </div>
-            <div>
-                <a href="/login/" class="text-muted text-decoration-none me-3"><i class="fa fa-user"></i> Iniciar Sesión / Registro</a>
-                <a href="#nosotros-sec" onclick="document.getElementById('nosotros-tab').click()" class="text-muted text-decoration-none"><i class="fa fa-info-circle"></i> Ayuda / Quiénes Somos</a>
-            </div>
-        </div>
-    </div>
+<div class="cyberpuerta-wrapper animate__animated animate__fadeIn">
 
-    <!-- 2. MAIN BRAND HEADER WITH CENTERED SEARCH AND CART -->
-    <div class="bg-white py-3 border-bottom shadow-sm">
+    <!-- 1. CYBERPUERTA TOP UTILITY HEADER -->
+    <header class="bg-white border-bottom py-3">
         <div class="container">
             <div class="row align-items-center">
                 <!-- Logo -->
-                <div class="col-lg-3 col-md-4 mb-2 mb-md-0">
-                    <a href="/tienda/" class="text-decoration-none d-flex align-items-center gap-2">
-                        <div class="bg-cyber-blue text-white fw-bold px-3 py-2 rounded-2 text-center" style="font-size: 1.3rem; letter-spacing: 1px;">
-                            SHOPPING<span class="text-warning">PC</span>
+                <div class="col-lg-3 col-md-4 mb-3 mb-md-0">
+                    <a href="/tienda/" class="d-flex align-items-center text-decoration-none">
+                        <div class="d-flex align-items-center gap-1">
+                            <span class="fw-bold text-primary display-6 logo-text">
+                                CyberPuerta
+                            </span>
+                            <div class="logo-door">
+                                <div class="logo-door-inner"></div>
+                            </div>
                         </div>
                     </a>
                 </div>
-                <!-- Cyberpuerta-like Large Search Bar -->
-                <div class="col-lg-6 col-md-5 mb-2 mb-md-0">
-                    <div class="input-group">
-                        <input type="text" class="form-control border-cyber-blue shadow-none" id="productSearch" onkeyup="filterProducts()" placeholder="Busca procesadores, laptops, tarjetas de video, periféricos...">
-                        <button class="btn btn-cyber-blue" type="button"><i class="fa fa-search"></i> Buscar</button>
+                <!-- Main Search Bar -->
+                <div class="col-lg-6 col-md-5 mb-3 mb-md-0">
+                    <div class="input-group search-bar-container">
+                        <input type="text" class="form-control border-secondary shadow-none py-2" id="productSearch" onkeyup="filterProducts()" placeholder="¿Qué producto buscas el día de hoy?" style="font-size: 0.9rem;">
+                        <button class="btn btn-primary" type="button" style="background-color: #0054a6; border-color: #0054a6;"><i class="fa fa-search"></i></button>
                     </div>
                 </div>
-                <!-- Cart Button -->
-                <div class="col-lg-3 col-md-3 text-end">
-                    <button class="btn btn-danger btn-cart-red fw-bold py-2 px-3 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
-                        <i class="fa fa-shopping-cart"></i> MI CARRITO
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" id="cartBadgeCount" style="font-size: 0.8rem;">0</span>
+                <!-- User Login & Cart -->
+                <div class="col-lg-3 col-md-3 d-flex align-items-center justify-content-end gap-4">
+                    <a href="/login/" class="text-decoration-none d-flex align-items-center gap-2 text-dark header-login-btn">
+                        <span class="fs-3 text-secondary"><i class="fa fa-user-circle-o"></i></span>
+                        <div class="d-flex flex-column text-start small">
+                            <span class="text-muted" style="font-size: 0.75rem;">Hola,</span>
+                            <span class="fw-bold text-primary" style="font-size: 0.85rem; color: #0054a6 !important;">inicia sesión</span>
+                        </div>
+                    </a>
+                    <!-- Cart trigger -->
+                    <button class="btn btn-white border d-flex align-items-center gap-2 py-2 px-3 shadow-sm hover-scale transition-all" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" style="border-radius: 6px; background: #ffffff;">
+                        <span class="text-primary fs-4" style="color: #0054a6 !important;"><i class="fa fa-shopping-cart"></i></span>
+                        <div class="text-start small d-none d-md-block">
+                            <span class="text-muted d-block" style="font-size: 0.7rem; line-height: 1;">Tu carrito</span>
+                            <span class="fw-bold text-dark" style="font-size: 0.8rem; line-height: 1;">de compras</span>
+                        </div>
+                        <span class="badge bg-danger rounded-circle text-white px-2 py-1 ms-2" id="cartBadgeCount">0</span>
                     </button>
                 </div>
             </div>
         </div>
-    </div>
+    </header>
 
-    <!-- 3. BLUE NAVIGATION BAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-cyber-blue py-1 mb-4 shadow-sm">
+    <!-- 2. NAVBAR WITH CATEGORIES AND NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-2 shadow-sm">
         <div class="container">
-            <div class="navbar-collapse">
-                <!-- Tab Controls registered as menu list items -->
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-pills" id="storeTabs" role="tablist">
+            <div class="collapse navbar-collapse d-flex justify-content-between align-items-center w-100">
+                <!-- Tabs and Menu -->
+                <ul class="nav nav-tabs border-0" id="storeTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link text-white active fw-bold border-0 bg-transparent px-3 py-2 rounded-0" id="inicio-tab" data-bs-toggle="tab" data-bs-target="#inicio-sec" type="button" role="tab">
-                            🏠 INICIO
+                        <button class="nav-link {% if not cat_id %}active{% endif %} border-0 fw-bold px-3 py-2 text-dark" id="inicio-tab" data-bs-toggle="tab" data-bs-target="#inicio-sec" type="button" role="tab">
+                            🏠 Inicio
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link text-white fw-bold border-0 bg-transparent px-3 py-2 rounded-0" id="productos-tab" data-bs-toggle="tab" data-bs-target="#productos-sec" type="button" role="tab">
-                            💻 CATÁLOGO DE PRODUCTOS
+                        <button class="nav-link {% if cat_id %}active{% endif %} border-0 fw-bold px-3 py-2 text-dark" id="productos-tab" data-bs-toggle="tab" data-bs-target="#productos-sec" type="button" role="tab">
+                            💻 Productos
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link text-white fw-bold border-0 bg-transparent px-3 py-2 rounded-0" id="promociones-tab" data-bs-toggle="tab" data-bs-target="#promociones-sec" type="button" role="tab">
-                            🔥 OFERTAS Y PROMOS
+                        <button class="nav-link border-0 fw-bold px-3 py-2 text-dark" id="promociones-tab" data-bs-toggle="tab" data-bs-target="#promociones-sec" type="button" role="tab">
+                            🔥 Promociones
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link text-white fw-bold border-0 bg-transparent px-3 py-2 rounded-0" id="nosotros-tab" data-bs-toggle="tab" data-bs-target="#nosotros-sec" type="button" role="tab">
-                            👥 NOSOTROS
+                        <button class="nav-link border-0 fw-bold px-3 py-2 text-dark" id="nosotros-tab" data-bs-toggle="tab" data-bs-target="#nosotros-sec" type="button" role="tab">
+                            👥 Nosotros
                         </button>
                     </li>
                 </ul>
-                <div class="text-white-50 small fw-semibold">
-                    🔥 Envío gratis en compras mayores a Bs. 10,000.00
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-danger fw-bold small"><i class="fa fa-percent"></i> Semana de Hardware</span>
+                    <span class="badge bg-warning text-dark fw-bold">Precios en Bs.</span>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Toast Notification for Cart Actions -->
-    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
-        <div id="cartToast" class="toast align-items-center text-white bg-success border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body fw-bold" id="toastMessage"></div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MAIN BODY SECTIONS -->
-    <div class="container pb-5">
+    <!-- MAIN BODY PANELS -->
+    <main class="container py-4">
         <div class="tab-content" id="storeTabContent">
             
             <!-- ==================== SECTION 1: INICIO (HOME) ==================== -->
-            <div class="tab-pane fade show active" id="inicio-sec" role="tabpanel">
-                <div class="row g-4">
-                    <!-- Carousel Slider (Left) -->
-                    <div class="col-lg-8">
-                        <div id="heroCarousel" class="carousel slide rounded-1 shadow-sm overflow-hidden border" data-bs-ride="carousel" style="height: 300px;">
-                            <div class="carousel-indicators">
-                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            <div class="tab-pane fade {% if not cat_id %}show active{% endif %}" id="inicio-sec" role="tabpanel">
+                
+                <!-- Main Slideshow & Promo -->
+                <div class="row g-4 mb-4">
+                    <!-- Left: Side Promo banner -->
+                    <div class="col-lg-3 d-none d-lg-block">
+                        <div class="card h-100 border-0 rounded-3 shadow-sm overflow-hidden bg-primary text-white p-4 d-flex flex-column justify-content-between text-center" style="background: linear-gradient(185deg, #0054a6 0%, #003366 100%); min-height: 280px;">
+                            <div>
+                                <h5 class="fw-bold mb-2"><i class="fa fa-gamepad"></i> Setup Gaming Pro</h5>
+                                <p class="small text-white-50">Equipos ASUS ROG Strix, componentes de última generación e importación directa.</p>
                             </div>
+                            <span class="fs-1 animate__animated animate__pulse animate__infinite"><i class="fa fa-desktop"></i></span>
+                            <button class="btn btn-warning fw-bold w-100" onclick="document.getElementById('productos-tab').click()" style="background-color: #f58220; border-color: #f58220; color: white;">Ver Catálogo</button>
+                        </div>
+                    </div>
+                    <!-- Center: Carousel Banner -->
+                    <div class="col-lg-9">
+                        <div id="heroCarousel" class="carousel slide rounded-3 shadow-sm border overflow-hidden" data-bs-ride="carousel" style="height: 280px;">
                             <div class="carousel-inner h-100">
-                                <div class="carousel-item active h-100" style="background: linear-gradient(135deg, #0f4c81 0%, #1e3c72 100%);">
+                                <div class="carousel-item active h-100" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
                                     <div class="p-5 text-white h-100 d-flex flex-column justify-content-center">
-                                        <span class="badge bg-danger text-uppercase fw-bold mb-2 align-self-start">OFERTAS DE INVIERNO</span>
-                                        <h2 class="fw-bold">Laptops Gamer Asus TUF y ROG</h2>
-                                        <p class="text-white-50 mb-3">La mejor calidad de cómputo portátil con precios de locura en Bolivia.</p>
-                                        <button class="btn btn-warning fw-bold px-4 py-2 align-self-start transition-all hover-scale" onclick="document.getElementById('productos-tab').click()">Ver Ofertas</button>
+                                        <span class="badge bg-danger text-uppercase fw-bold mb-2 align-self-start">Semana de Hardware 2</span>
+                                        <h2 class="fw-bold display-6">Hasta 15% de Descuento</h2>
+                                        <p class="text-white-50 mb-3">En productos de hardware seleccionados. Vigencia del 22 al 28 de junio de 2026.</p>
+                                        <button class="btn btn-primary btn-orange border-0 fw-bold px-4 py-2 align-self-start transition-all hover-scale" onclick="document.getElementById('productos-tab').click()">Conocer más</button>
                                     </div>
                                 </div>
-                                <div class="carousel-item h-100" style="background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);">
+                                <div class="carousel-item h-100" style="background: linear-gradient(135deg, #8a2387 0%, #e94057 50%, #f27121 100%);">
                                     <div class="p-5 text-white h-100 d-flex flex-column justify-content-center">
-                                        <span class="badge bg-warning text-dark text-uppercase fw-bold mb-2 align-self-start">CPUS & GPUS</span>
-                                        <h2 class="fw-bold">Potencia Extrema: RTX 4090 e i9</h2>
-                                        <p class="text-white-50 mb-3">Arma tu PC gamer o estación de trabajo profesional con el mejor stock de hardware.</p>
-                                        <button class="btn btn-light-blue text-dark fw-bold px-4 py-2 align-self-start transition-all hover-scale" onclick="document.getElementById('productos-tab').click()">Comprar Ahora</button>
+                                        <span class="badge bg-warning text-dark text-uppercase fw-bold mb-2 align-self-start">Novedades</span>
+                                        <h2 class="fw-bold display-6">Tarjetas Gráficas de Última Gama</h2>
+                                        <p class="text-white-50 mb-3">Las mejores GPUs NVIDIA RTX y procesadores AMD Ryzen 9 3D V-Cache.</p>
+                                        <button class="btn btn-dark fw-bold px-4 py-2 align-self-start transition-all hover-scale" onclick="document.getElementById('productos-tab').click()">Comprar Ahora</button>
                                     </div>
                                 </div>
-                                <div class="carousel-item h-100" style="background: linear-gradient(135deg, #1c2833 0%, #2c3e50 100%);">
-                                    <div class="p-5 text-white h-100 d-flex flex-column justify-content-center">
-                                        <span class="badge bg-info text-dark text-uppercase fw-bold mb-2 align-self-start">SOPORTE TÉCNICO</span>
-                                        <h2 class="fw-bold">Cotizaciones y Diagnóstico</h2>
-                                        <p class="text-white-50 mb-3">¿No sabes qué piezas elegir? Escríbenos y te armamos una cotización a medida gratis.</p>
-                                        <a href="https://wa.me/59177712345" target="_blank" class="btn btn-success fw-bold px-4 py-2 align-self-start transition-all hover-scale"><i class="fa fa-whatsapp"></i> Contactar Soporte</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Promo Card Banner (Right) -->
-                    <div class="col-lg-4">
-                        <div class="card h-100 border rounded-1 shadow-sm overflow-hidden bg-cyber-blue text-white d-flex flex-column justify-content-between p-4" style="min-height: 300px; background: linear-gradient(135deg, #004b93 0%, #002e5b 100%);">
-                            <div>
-                                <span class="badge bg-warning text-dark fw-bold text-uppercase mb-2">PROMOCIÓN ACTIVA</span>
-                                <h4 class="fw-bold">10% Descuento Directo</h4>
-                                <p class="text-white-50 small">Usa el cupón <strong>HARDWARE10</strong> en el carrito de compras informático y obten un descuento inmediato del 10% en periféricos y repuestos.</p>
-                            </div>
-                            <div>
-                                <button class="btn btn-danger btn-cart-red w-100 fw-bold transition-all hover-scale" onclick="copyCoupon('HARDWARE10')">COPIAR CUPÓN</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Trusted/Feature seals row -->
-                <div class="row g-4 my-4">
-                    <div class="col-md-3">
-                        <div class="p-3 bg-white border text-center rounded shadow-sm d-flex align-items-center gap-3 justify-content-center">
-                            <span class="text-primary fs-3"><i class="fa fa-truck"></i></span>
-                            <div class="text-start">
-                                <h6 class="fw-bold mb-0" style="font-size: 0.9rem;">Envíos Asegurados</h6>
-                                <small class="text-muted">A todo el país</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="p-3 bg-white border text-center rounded shadow-sm d-flex align-items-center gap-3 justify-content-center">
-                            <span class="text-primary fs-3"><i class="fa fa-shield"></i></span>
-                            <div class="text-start">
-                                <h6 class="fw-bold mb-0" style="font-size: 0.9rem;">Garantía de Fábrica</h6>
-                                <small class="text-muted">Respaldo real local</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="p-3 bg-white border text-center rounded shadow-sm d-flex align-items-center gap-3 justify-content-center">
-                            <span class="text-primary fs-3"><i class="fa fa-refresh"></i></span>
-                            <div class="text-start">
-                                <h6 class="fw-bold mb-0" style="font-size: 0.9rem;">Devoluciones</h6>
-                                <small class="text-muted">Cambio sin trabas</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="p-3 bg-white border text-center rounded shadow-sm d-flex align-items-center gap-3 justify-content-center">
-                            <span class="text-primary fs-3"><i class="fa fa-check-circle"></i></span>
-                            <div class="text-start">
-                                <h6 class="fw-bold mb-0" style="font-size: 0.9rem;">Factura Oficial</h6>
-                                <small class="text-muted">100% legal en Bs.</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Daily Deals / Featured Products -->
+                <!-- 3. DEALS OF THE DAY / "Destacados del día" -->
                 <div class="bg-white p-4 rounded border shadow-sm mb-4">
-                    <h4 class="fw-bold text-dark mb-4 border-bottom pb-2" style="font-size: 1.3rem;"><i class="fa fa-star text-warning"></i> Ofertas Destacadas del Día</h4>
-                    <div class="row g-4">
-                        <!-- Deal Product 1 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card p-3 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative deal-card transition-all">
-                                <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold">-10% OFF</span>
-                                <div class="text-center bg-light py-4 mb-2"><i class="fa fa-laptop fa-4x text-secondary opacity-50"></i></div>
-                                <div>
-                                    <h6 class="fw-bold text-dark mb-1 text-truncate">Asus ROG Zephyrus G14</h6>
-                                    <p class="text-muted small mb-2 text-truncate">Ryzen 9, RTX 4070, 16GB, 1TB SSD</p>
-                                    <div class="d-flex align-items-baseline gap-2 mb-3">
-                                        <span class="text-success fw-bold fs-5">Bs. 18,500.00</span>
-                                        <span class="text-muted text-decoration-line-through small" style="font-size: 0.8rem;">Bs. 20,555.00</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-danger btn-cart-red w-100 fw-bold py-2 transition-all hover-scale" onclick="addToCart('g14', 'Asus ROG Zephyrus G14', 18500.00)">AGREGAR AL CARRITO</button>
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+                        <h4 class="fw-bold text-dark mb-0" style="font-size: 1.25rem;"><span class="text-warning">★</span> Destacados del día ¡no los dejes pasar!</h4>
+                        <a href="#productos-sec" onclick="document.getElementById('productos-tab').click()" class="text-primary text-decoration-none fw-bold small">Ver todos los productos</a>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <!-- Product Grid (col-lg-9) -->
+                        <div class="col-lg-9">
+                            <div class="row g-3">
+                                {% set featured_names = ["Gabinete ASUS ROG Strix Helios", "Procesador Intel Core i7-14700F", "Kit Memoria RAM Acer VESTA", "Fuente de Poder Xzeal XZPS650M1B"] %}
+                                {% for f_name in featured_names %}
+                                    {% for p in productos_todos %}
+                                        {% if p.nombre.startswith(f_name) %}
+                                        <div class="col-md-3">
+                                            <div class="card p-3 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative product-cyber-card transition-all shadow-sm">
+                                                <!-- Top Left: Discount tag -->
+                                                {% if "Helios" in p.nombre %}
+                                                    <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold" style="background-color: #f58220 !important;">-12% ★</span>
+                                                {% else %}
+                                                    <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold" style="background-color: #f58220 !important;">Destacado ★</span>
+                                                {% endif %}
+
+                                                <!-- Top Right: Brand Logo / Name -->
+                                                <span class="position-absolute top-0 end-0 m-2 small fw-bold text-muted" style="font-size: 0.75rem;">
+                                                    {{ p.proveedor.nombre }}
+                                                </span>
+
+                                                <!-- Product Image -->
+                                                <div class="text-center bg-light py-4 mb-2 mt-3 rounded-2 position-relative" style="height: 120px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc !important;">
+                                                    {% if p.categoria.nombre == "Gabinetes" %}
+                                                        <i class="fa fa-server fa-4x text-primary opacity-75"></i>
+                                                    {% elif p.categoria.nombre == "Procesadores" %}
+                                                        <i class="fa fa-microchip fa-4x text-primary opacity-75"></i>
+                                                    {% elif p.categoria.nombre == "Memorias RAM" %}
+                                                        <i class="fa fa-bars fa-4x text-primary opacity-75" style="transform: rotate(90deg);"></i>
+                                                    {% elif p.categoria.nombre == "Fuentes de Poder" %}
+                                                        <i class="fa fa-plug fa-4x text-primary opacity-75"></i>
+                                                    {% endif %}
+                                                </div>
+
+                                                <!-- Product Info -->
+                                                <div>
+                                                    <h6 class="fw-bold text-dark mb-1 text-truncate-2" style="font-size: 0.82rem; height: 38px; line-height: 1.3; overflow: hidden;" title="{{ p.nombre }}">
+                                                        {{ p.nombre }}
+                                                    </h6>
+                                                    
+                                                    <!-- SKU/Model -->
+                                                    {% set sku_num = p.id * 11 + 30000 %}
+                                                    <span class="text-muted d-block mb-2" style="font-size: 0.65rem;">
+                                                        SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}
+                                                    </span>
+
+                                                    <!-- Star Ratings with Blue outline pill -->
+                                                    {% set stars_count = 0 %}
+                                                    {% set reviews_count = 0 %}
+                                                    {% if "14700F" in p.nombre %}{% set stars_count = 5 %}{% set reviews_count = 4 %}
+                                                    {% elif "XZPS650M1B" in p.nombre %}{% set stars_count = 5 %}{% set reviews_count = 5 %}
+                                                    {% endif %}
+
+                                                    {% if stars_count > 0 %}
+                                                    <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.7rem;">
+                                                        <div>
+                                                            {% for i in range(stars_count) %}<i class="fa fa-star"></i>{% endfor %}
+                                                        </div>
+                                                        <span class="rating-badge-pill">{{ reviews_count }}</span>
+                                                    </div>
+                                                    {% else %}
+                                                    <!-- Spacer to keep height uniform -->
+                                                    <div class="mb-2" style="height: 16px;"></div>
+                                                    {% endif %}
+
+                                                    <!-- Pricing Section -->
+                                                    <div class="mb-2">
+                                                        {% if "Helios" in p.nombre %}
+                                                            {% set orig_price = p.precio / 0.88 %}
+                                                            <span class="text-muted text-decoration-line-through d-block small" style="font-size: 0.75rem;">
+                                                                Bs. {{ "{:,.2f}".format(orig_price) }}
+                                                            </span>
+                                                            <span class="text-orange fw-bold fs-5 d-block" style="color: #f58220 !important;">
+                                                                Bs. {{ "{:,.2f}".format(p.precio) }}
+                                                            </span>
+                                                        {% else %}
+                                                            <span class="text-muted d-block small" style="font-size: 0.75rem; visibility: hidden;">Spacer</span>
+                                                            <span class="text-orange fw-bold fs-5 d-block" style="color: #f58220 !important;">
+                                                                Bs. {{ "{:,.2f}".format(p.precio) }}
+                                                            </span>
+                                                        {% endif %}
+                                                    </div>
+
+                                                    <!-- Shipping & Stock Level -->
+                                                    <div class="d-flex justify-content-between small text-muted mb-3 border-top pt-2" style="font-size: 0.72rem;">
+                                                        {% if "XZPS650M1B" in p.nombre %}
+                                                            <span class="text-success"><i class="fa fa-truck"></i> ¡Gratis!</span>
+                                                        {% elif "Helios" in p.nombre %}
+                                                            <span><i class="fa fa-truck"></i> Bs. 311.00</span>
+                                                        {% else %}
+                                                            <span><i class="fa fa-truck"></i> Bs. 133.00</span>
+                                                        {% endif %}
+                                                        
+                                                        {% if p.stock < 10 %}
+                                                            <span class="fw-semibold text-danger">{{ p.stock }} pzas.</span>
+                                                        {% else %}
+                                                            <span class="fw-semibold text-muted">{{ p.stock }} pzas.</span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+
+                                                <!-- Buy Button -->
+                                                <button class="btn btn-orange text-white fw-bold w-100 py-2 d-flex align-items-center justify-content-center gap-2 transition-all hover-scale" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                                    <i class="fa fa-shopping-cart"></i> Agregar
+                                                </button>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endfor %}
                             </div>
                         </div>
-                        <!-- Deal Product 2 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card p-3 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative deal-card transition-all">
-                                <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold">-15% OFF</span>
-                                <div class="text-center bg-light py-4 mb-2"><i class="fa fa-microchip fa-4x text-secondary opacity-50"></i></div>
-                                <div>
-                                    <h6 class="fw-bold text-dark mb-1 text-truncate">Intel Core i9-14900K</h6>
-                                    <p class="text-muted small mb-2 text-truncate">CPU 24 núcleos hasta 6.0 GHz LGA1700</p>
-                                    <div class="d-flex align-items-baseline gap-2 mb-3">
-                                        <span class="text-success fw-bold fs-5">Bs. 5,800.00</span>
-                                        <span class="text-muted text-decoration-line-through small" style="font-size: 0.8rem;">Bs. 6,820.00</span>
+                        
+                        <!-- Countdown Card (col-md-3) -->
+                        <div class="col-lg-3">
+                            <div class="card h-100 border text-center rounded-1 p-3 d-flex flex-column justify-content-center align-items-center bg-white shadow-sm" style="min-height: 280px; border-color: #e2e8f0 !important;">
+                                <h6 class="fw-bold text-dark text-uppercase small" style="letter-spacing: 0.5px; font-size: 0.75rem;">Tiempo restante</h6>
+                                <div class="text-orange my-3 animate__animated animate__pulse animate__infinite" style="font-size: 2.8rem; color: #f58220 !important;">
+                                    <i class="fa fa-clock-o"></i>
+                                </div>
+                                <div class="d-flex justify-content-center align-items-center gap-2 text-dark font-monospace mb-2">
+                                    <div class="timer-box">
+                                        <h3 class="fw-bold mb-0 text-orange" id="cd-hours" style="color: #f58220 !important; font-size: 1.5rem;">00</h3>
+                                        <span class="text-muted small" style="font-size: 0.55rem;">HRS</span>
+                                    </div>
+                                    <span class="fs-4 fw-bold text-muted">:</span>
+                                    <div class="timer-box">
+                                        <h3 class="fw-bold mb-0 text-orange" id="cd-minutes" style="color: #f58220 !important; font-size: 1.5rem;">51</h3>
+                                        <span class="text-muted small" style="font-size: 0.55rem;">MIN</span>
+                                    </div>
+                                    <span class="fs-4 fw-bold text-muted">:</span>
+                                    <div class="timer-box">
+                                        <h3 class="fw-bold mb-0 text-orange" id="cd-seconds" style="color: #f58220 !important; font-size: 1.5rem;">39</h3>
+                                        <span class="text-muted small" style="font-size: 0.55rem;">SEG</span>
                                     </div>
                                 </div>
-                                <button class="btn btn-danger btn-cart-red w-100 fw-bold py-2 transition-all hover-scale" onclick="addToCart('i9-14900k', 'Intel Core i9-14900K', 5800.00)">AGREGAR AL CARRITO</button>
-                            </div>
-                        </div>
-                        <!-- Deal Product 3 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card p-3 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative deal-card transition-all">
-                                <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold">-10% OFF</span>
-                                <div class="text-center bg-light py-4 mb-2"><i class="fa fa-television fa-4x text-secondary opacity-50"></i></div>
-                                <div>
-                                    <h6 class="fw-bold text-dark mb-1 text-truncate">NVIDIA GeForce RTX 4090</h6>
-                                    <p class="text-muted small mb-2 text-truncate">ASUS ROG Strix 24GB GDDR6X</p>
-                                    <div class="d-flex align-items-baseline gap-2 mb-3">
-                                        <span class="text-success fw-bold fs-5">Bs. 22,000.00</span>
-                                        <span class="text-muted text-decoration-line-through small" style="font-size: 0.8rem;">Bs. 24,440.00</span>
-                                    </div>
-                                </div>
-                                <button class="btn btn-danger btn-cart-red w-100 fw-bold py-2 transition-all hover-scale" onclick="addToCart('rtx4090', 'NVIDIA GeForce RTX 4090', 22000.00)">AGREGAR AL CARRITO</button>
+                                <p class="text-muted small mt-2 mb-0" style="font-size: 0.75rem;">¡No dejes pasar estos productos!</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Featured Brands Grid (Cyberpuerta Style) -->
-                <div class="bg-white p-4 rounded border shadow-sm text-center">
-                    <h5 class="fw-bold text-muted mb-4 text-uppercase" style="font-size: 0.9rem; letter-spacing: 1px;">Marcas Oficiales Destacadas</h5>
-                    <div class="row align-items-center justify-content-center g-5">
-                        <div class="col-md-3 col-6 text-muted fs-4 fw-bold">Intel</div>
-                        <div class="col-md-3 col-6 text-muted fs-4 fw-bold">ASUS</div>
-                        <div class="col-md-3 col-6 text-muted fs-4 fw-bold">NVIDIA</div>
-                        <div class="col-md-3 col-6 text-muted fs-4 fw-bold">CORSAIR</div>
+                <!-- 4. "Lo más vendido" -->
+                <div class="bg-white p-4 rounded border shadow-sm mb-4">
+                    <h4 class="fw-bold text-dark mb-3" style="font-size: 1.25rem;">🔥 Lo más vendido</h4>
+                    
+                    <!-- Tabs buttons -->
+                    <ul class="nav nav-tabs mb-4" id="bestsellerTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold border-0 bg-transparent px-3 py-2" id="bs-cpus-tab" data-bs-toggle="tab" data-bs-target="#bs-cpus" type="button" role="tab">
+                                Procesadores para PC
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold border-0 bg-transparent px-3 py-2" id="bs-gpus-tab" data-bs-toggle="tab" data-bs-target="#bs-gpus" type="button" role="tab">
+                                Tarjetas de Video
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold border-0 bg-transparent px-3 py-2" id="bs-ssd-tab" data-bs-toggle="tab" data-bs-target="#bs-ssd" type="button" role="tab">
+                                SSD
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab panels -->
+                    <div class="tab-content">
+                        <!-- CPUs Tab -->
+                        <div class="tab-pane fade show active" id="bs-cpus" role="tabpanel">
+                            <div class="row g-3">
+                                {% for p in productos_todos if p.categoria.nombre == "Procesadores" %}
+                                <div class="col-lg-2 col-md-4 col-sm-6">
+                                    <!-- Render product card -->
+                                    <div class="card p-2 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative product-cyber-card transition-all shadow-sm" style="font-size: 0.8rem;">
+                                        <span class="position-absolute top-0 start-0 m-2 badge bg-warning text-dark fw-bold" style="font-size: 0.6rem; padding: 2px 4px;">Destacado ★</span>
+                                        <span class="position-absolute top-0 end-0 m-2 small fw-bold text-muted" style="font-size: 0.65rem;">{{ p.proveedor.nombre }}</span>
+                                        
+                                        <div class="text-center bg-light py-3 mb-2 mt-3 rounded-2" style="height: 90px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc !important;">
+                                            <i class="fa fa-microchip fa-3x text-primary opacity-75"></i>
+                                        </div>
+                                        
+                                        <div>
+                                            <h6 class="fw-bold text-dark mb-1 text-truncate-2" style="font-size: 0.75rem; height: 34px; line-height: 1.25; overflow: hidden;" title="{{ p.nombre }}">
+                                                {{ p.nombre }}
+                                            </h6>
+                                            {% set sku_num = p.id * 11 + 30000 %}
+                                            <span class="text-muted d-block mb-2" style="font-size: 0.6rem;">SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}</span>
+                                            
+                                            {% set stars_count = 0 %}{% set reviews_count = 0 %}
+                                            {% if "9850X3D" in p.nombre %}{% set stars_count = 5 %}{% set reviews_count = 13 %}{% endif %}
+                                            
+                                            {% if stars_count > 0 %}
+                                            <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.65rem;">
+                                                <div>{% for i in range(stars_count) %}<i class="fa fa-star"></i>{% endfor %}</div>
+                                                <span class="rating-badge-pill" style="font-size: 0.55rem; padding: 0px 4px;">{{ reviews_count }}</span>
+                                            </div>
+                                            {% else %}
+                                            <div class="mb-2" style="height: 14px;"></div>
+                                            {% endif %}
+                                            
+                                            <div class="mb-2">
+                                                <span class="text-orange fw-bold d-block" style="color: #f58220 !important; font-size: 0.95rem;">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between small text-muted mb-2 border-top pt-2" style="font-size: 0.65rem;">
+                                                {% if "5700X" in p.nombre %}
+                                                    <span class="text-success"><i class="fa fa-truck"></i> ¡Gratis!</span>
+                                                {% else %}
+                                                    <span><i class="fa fa-truck"></i> Bs. 133</span>
+                                                {% endif %}
+                                                <span class="fw-semibold">{{ p.stock }} pzas.</span>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-orange text-white fw-bold w-100 py-1 d-flex align-items-center justify-content-center gap-1 transition-all hover-scale" style="font-size: 0.75rem;" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                            <i class="fa fa-shopping-cart"></i> Agregar
+                                        </button>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- GPUs Tab -->
+                        <div class="tab-pane fade" id="bs-gpus" role="tabpanel">
+                            <div class="row g-3">
+                                {% for p in productos_todos if p.categoria.nombre == "Tarjetas de Video" %}
+                                <div class="col-lg-2 col-md-4 col-sm-6">
+                                    <div class="card p-2 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative product-cyber-card transition-all shadow-sm" style="font-size: 0.8rem;">
+                                        {% if "RX 9070" in p.nombre %}
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold" style="font-size: 0.6rem; padding: 2px 4px; background-color: #f58220 !important;">-10% ★</span>
+                                        {% else %}
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-warning text-dark fw-bold" style="font-size: 0.6rem; padding: 2px 4px;">Destacado ★</span>
+                                        {% endif %}
+                                        <span class="position-absolute top-0 end-0 m-2 small fw-bold text-muted" style="font-size: 0.65rem;">{{ p.proveedor.nombre }}</span>
+                                        
+                                        <div class="text-center bg-light py-3 mb-2 mt-3 rounded-2" style="height: 90px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc !important;">
+                                            <i class="fa fa-gamepad fa-3x text-primary opacity-75"></i>
+                                        </div>
+                                        
+                                        <div>
+                                            <h6 class="fw-bold text-dark mb-1 text-truncate-2" style="font-size: 0.75rem; height: 34px; line-height: 1.25; overflow: hidden;" title="{{ p.nombre }}">
+                                                {{ p.nombre }}
+                                            </h6>
+                                            {% set sku_num = p.id * 11 + 30000 %}
+                                            <span class="text-muted d-block mb-2" style="font-size: 0.6rem;">SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}</span>
+                                            
+                                            <!-- Stars -->
+                                            <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.65rem;">
+                                                <div><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                                                <span class="rating-badge-pill" style="font-size: 0.55rem; padding: 0px 4px;">12</span>
+                                            </div>
+                                            
+                                            <div class="mb-2">
+                                                {% if "RX 9070" in p.nombre %}
+                                                    {% set orig = p.precio / 0.90 %}
+                                                    <span class="text-muted text-decoration-line-through d-block small" style="font-size: 0.65rem; line-height: 1;">Bs. {{ "{:,.2f}".format(orig) }}</span>
+                                                {% else %}
+                                                    <span class="text-muted d-block small" style="font-size: 0.65rem; line-height: 1; visibility: hidden;">Spacer</span>
+                                                {% endif %}
+                                                <span class="text-orange fw-bold d-block" style="color: #f58220 !important; font-size: 0.95rem;">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between small text-muted mb-2 border-top pt-2" style="font-size: 0.65rem;">
+                                                {% if "9060" in p.nombre %}
+                                                    <span class="text-success"><i class="fa fa-truck"></i> ¡Gratis!</span>
+                                                {% else %}
+                                                    <span><i class="fa fa-truck"></i> Bs. 133</span>
+                                                {% endif %}
+                                                <span class="fw-semibold">{{ p.stock }} pzas.</span>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-orange text-white fw-bold w-100 py-1 d-flex align-items-center justify-content-center gap-1 transition-all hover-scale" style="font-size: 0.75rem;" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                            <i class="fa fa-shopping-cart"></i> Agregar
+                                        </button>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- SSD Tab -->
+                        <div class="tab-pane fade" id="bs-ssd" role="tabpanel">
+                            <div class="row g-3">
+                                {% for p in productos_todos if p.categoria.nombre == "SSD" %}
+                                <div class="col-lg-2 col-md-4 col-sm-6">
+                                    <div class="card p-2 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative product-cyber-card transition-all shadow-sm" style="font-size: 0.8rem;">
+                                        {% if "SanDisk" in p.nombre or "Kingston" in p.nombre or "Adata" in p.nombre %}
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold" style="font-size: 0.6rem; padding: 2px 4px; background-color: #f58220 !important;">-10% ★</span>
+                                        {% else %}
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-warning text-dark fw-bold" style="font-size: 0.6rem; padding: 2px 4px;">Destacado ★</span>
+                                        {% endif %}
+                                        <span class="position-absolute top-0 end-0 m-2 small fw-bold text-muted" style="font-size: 0.65rem;">{{ p.proveedor.nombre }}</span>
+                                        
+                                        <div class="text-center bg-light py-3 mb-2 mt-3 rounded-2" style="height: 90px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc !important;">
+                                            <i class="fa fa-hdd-o fa-3x text-primary opacity-75"></i>
+                                        </div>
+                                        
+                                        <div>
+                                            <h6 class="fw-bold text-dark mb-1 text-truncate-2" style="font-size: 0.75rem; height: 34px; line-height: 1.25; overflow: hidden;" title="{{ p.nombre }}">
+                                                {{ p.nombre }}
+                                            </h6>
+                                            {% set sku_num = p.id * 11 + 30000 %}
+                                            <span class="text-muted d-block mb-2" style="font-size: 0.6rem;">SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}</span>
+                                            
+                                            <!-- Stars -->
+                                            <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.65rem;">
+                                                <div><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                                                <span class="rating-badge-pill" style="font-size: 0.55rem; padding: 0px 4px;">12</span>
+                                            </div>
+                                            
+                                            <div class="mb-2">
+                                                {% if "SanDisk" in p.nombre or "Kingston" in p.nombre or "Adata" in p.nombre %}
+                                                    {% set orig = p.precio / 0.90 %}
+                                                    <span class="text-muted text-decoration-line-through d-block small" style="font-size: 0.65rem; line-height: 1;">Bs. {{ "{:,.2f}".format(orig) }}</span>
+                                                {% else %}
+                                                    <span class="text-muted d-block small" style="font-size: 0.65rem; line-height: 1; visibility: hidden;">Spacer</span>
+                                                {% endif %}
+                                                <span class="text-orange fw-bold d-block" style="color: #f58220 !important; font-size: 0.95rem;">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between small text-muted mb-2 border-top pt-2" style="font-size: 0.65rem;">
+                                                {% if "Legend" in p.nombre %}
+                                                    <span class="text-success"><i class="fa fa-truck"></i> ¡Gratis!</span>
+                                                {% else %}
+                                                    <span><i class="fa fa-truck"></i> Bs. 133</span>
+                                                {% endif %}
+                                                <span class="fw-semibold">{{ p.stock }} pzas.</span>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-orange text-white fw-bold w-100 py-1 d-flex align-items-center justify-content-center gap-1 transition-all hover-scale" style="font-size: 0.75rem;" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                            <i class="fa fa-shopping-cart"></i> Agregar
+                                        </button>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
                     </div>
+                </div>
+
+                <!-- 5. "Lo más relevante en Laptops" -->
+                <div class="bg-white p-4 rounded border shadow-sm mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="fw-bold text-dark mb-0" style="font-size: 1.25rem;">💻 Lo más relevante en Laptops <span class="text-primary" style="font-size: 0.95rem;"><i class="fa fa-info-circle"></i></span></h4>
+                        <a href="#productos-sec" onclick="document.getElementById('productos-tab').click()" class="text-primary text-decoration-none fw-bold small">Ir a la categoría</a>
+                    </div>
+                    <div class="row g-3">
+                        {% for p in productos_todos if p.categoria.nombre == "Laptops" %}
+                        <div class="col-lg-3 col-md-6 col-sm-12">
+                            <div class="card p-3 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative product-cyber-card transition-all shadow-sm">
+                                <!-- Discount Tag -->
+                                {% if "ThinkPad" in p.nombre %}
+                                    <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold" style="background-color: #f58220 !important;">-6% ★</span>
+                                {% elif "ThinkBook" in p.nombre or "Aurora" in p.nombre %}
+                                    <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold" style="background-color: #f58220 !important;">-9% ★</span>
+                                {% elif "LOQ" in p.nombre %}
+                                    <span class="position-absolute top-0 start-0 m-2 badge bg-danger fw-bold" style="background-color: #f58220 !important;">-7% ★</span>
+                                {% endif %}
+                                <span class="position-absolute top-0 end-0 m-2 small fw-bold text-muted" style="font-size: 0.75rem;">{{ p.proveedor.nombre }}</span>
+
+                                <div class="text-center bg-light py-4 mb-2 mt-3 rounded-2" style="height: 120px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc !important;">
+                                    <i class="fa fa-laptop fa-4x text-primary opacity-75"></i>
+                                </div>
+
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-1 text-truncate-2" style="font-size: 0.85rem; height: 38px; line-height: 1.3; overflow: hidden;" title="{{ p.nombre }}">
+                                        {{ p.nombre }}
+                                    </h6>
+                                    {% set sku_num = p.id * 11 + 30000 %}
+                                    <span class="text-muted d-block mb-2" style="font-size: 0.65rem;">SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}</span>
+                                    
+                                    <!-- Ratings -->
+                                    {% set stars_val = 0 %}{% set revs_val = 0 %}
+                                    {% if "ThinkBook" in p.nombre %}{% set stars_val = 5 %}{% set revs_val = 1 %}
+                                    {% elif "LOQ" in p.nombre %}{% set stars_val = 5 %}{% set revs_val = 2 %}
+                                    {% endif %}
+
+                                    {% if stars_val > 0 %}
+                                    <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.7rem;">
+                                        <div>{% for i in range(stars_val) %}<i class="fa fa-star"></i>{% endfor %}</div>
+                                        <span class="rating-badge-pill">{{ revs_val }}</span>
+                                    </div>
+                                    {% else %}
+                                    <div class="mb-2" style="height: 16px;"></div>
+                                    {% endif %}
+
+                                    <div class="mb-2">
+                                        {% if "ThinkPad" in p.nombre %}{% set orig_p = p.precio / 0.94 %}
+                                        {% elif "ThinkBook" in p.nombre or "Aurora" in p.nombre %}{% set orig_p = p.precio / 0.91 %}
+                                        {% elif "LOQ" in p.nombre %}{% set orig_p = p.precio / 0.93 %}
+                                        {% endif %}
+                                        <span class="text-muted text-decoration-line-through d-block small" style="font-size: 0.75rem;">Bs. {{ "{:,.2f}".format(orig_p) }}</span>
+                                        <span class="text-orange fw-bold fs-5 d-block" style="color: #f58220 !important;">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between small text-muted mb-3 border-top pt-2" style="font-size: 0.75rem;">
+                                        {% if "Aurora" in p.nombre %}
+                                            <span class="text-success"><i class="fa fa-truck"></i> ¡Gratis!</span>
+                                        {% elif "ThinkPad" in p.nombre %}
+                                            <span><i class="fa fa-truck"></i> Bs. 311.00</span>
+                                        {% elif "LOQ" in p.nombre %}
+                                            <span><i class="fa fa-truck"></i> Bs. 211.00</span>
+                                        {% else %}
+                                            <span><i class="fa fa-truck"></i> Bs. 133.00</span>
+                                        {% endif %}
+                                        <span class="fw-semibold">{{ p.stock }} pzas.</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-orange text-white fw-bold w-100 py-2 d-flex align-items-center justify-content-center gap-2 transition-all hover-scale" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                    <i class="fa fa-shopping-cart"></i> Agregar
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Trusted payment badges -->
+                <div class="bg-white p-3 rounded border text-center text-muted small shadow-sm">
+                    💻 Shopping-PC Bolivia | Compra Protegida, Garantía Real e Importaciones Directas en Bolivianos Bs.
                 </div>
             </div>
 
             <!-- ==================== SECTION 2: PRODUCT CATALOG ==================== -->
-            <div class="tab-pane fade animate__animated animate__fadeIn" id="productos-sec" role="tabpanel">
+            <div class="tab-pane fade {% if cat_id %}show active{% endif %} animate__animated animate__fadeIn" id="productos-sec" role="tabpanel">
                 <div class="row g-4">
                     <!-- Left Sidebar Filters -->
                     <div class="col-lg-3">
@@ -298,33 +603,76 @@
                         <div class="row g-3" id="productsGrid">
                             {% for p in productos %}
                             <div class="col-md-6 col-xl-4 product-item-container" data-name="{{ p.nombre|lower }}">
-                                <div class="card h-100 border rounded-1 bg-white p-3 d-flex flex-column justify-content-between product-card transition-all position-relative">
+                                <div class="card h-100 border rounded-1 bg-white p-3 d-flex flex-column justify-content-between product-cyber-card transition-all position-relative shadow-sm">
                                     <!-- Stock Level Badge -->
                                     <div class="position-absolute top-0 start-0 m-2 z-2">
-                                        {% if p.stock > 10 %}
-                                        <span class="badge bg-success">Disponible</span>
-                                        {% elif p.stock > 0 %}
-                                        <span class="badge bg-warning text-dark">Pocas Uds</span>
+                                        {% if "Helios" in p.nombre %}
+                                            <span class="badge bg-danger" style="background-color: #f58220 !important;">-12% ★</span>
+                                        {% elif "SanDisk" in p.nombre or "Kingston" in p.nombre or "Adata" in p.nombre or "Acer VESTA" in p.nombre or "RX 9070" in p.nombre %}
+                                            <span class="badge bg-danger" style="background-color: #f58220 !important;">-10% ★</span>
+                                        {% elif "ThinkPad" in p.nombre %}
+                                            <span class="badge bg-danger" style="background-color: #f58220 !important;">-6% ★</span>
+                                        {% elif "ThinkBook" in p.nombre or "Aurora" in p.nombre %}
+                                            <span class="badge bg-danger" style="background-color: #f58220 !important;">-9% ★</span>
+                                        {% elif "LOQ" in p.nombre %}
+                                            <span class="badge bg-danger" style="background-color: #f58220 !important;">-7% ★</span>
                                         {% else %}
-                                        <span class="badge bg-danger">Agotado</span>
+                                            <span class="badge bg-warning text-dark">Destacado ★</span>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <!-- Brand Name -->
+                                    <span class="position-absolute top-0 end-0 m-2 small fw-bold text-muted" style="font-size: 0.75rem;">
+                                        {{ p.proveedor.nombre }}
+                                    </span>
+
+                                    <!-- Image -->
+                                    <div class="text-center bg-light py-4 mb-2 mt-3 rounded-2" style="height: 120px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc !important;">
+                                        {% if p.categoria.nombre == "Laptops" %}
+                                            <i class="fa fa-laptop fa-4x text-primary opacity-75"></i>
+                                        {% elif p.categoria.nombre == "Procesadores" %}
+                                            <i class="fa fa-microchip fa-4x text-primary opacity-75"></i>
+                                        {% elif p.categoria.nombre == "Tarjetas de Video" %}
+                                            <i class="fa fa-gamepad fa-4x text-primary opacity-75"></i>
+                                        {% elif p.categoria.nombre == "SSD" %}
+                                            <i class="fa fa-hdd-o fa-4x text-primary opacity-75"></i>
+                                        {% elif p.categoria.nombre == "Memorias RAM" %}
+                                            <i class="fa fa-bars fa-4x text-primary opacity-75" style="transform: rotate(90deg);"></i>
+                                        {% elif p.categoria.nombre == "Fuentes de Poder" %}
+                                            <i class="fa fa-plug fa-4x text-primary opacity-75"></i>
+                                        {% elif p.categoria.nombre == "Gabinetes" %}
+                                            <i class="fa fa-server fa-4x text-primary opacity-75"></i>
+                                        {% else %}
+                                            <i class="fa fa-desktop fa-4x text-primary opacity-75"></i>
                                         {% endif %}
                                     </div>
 
-                                    <!-- Image -->
-                                    <div class="bg-light py-4 text-center rounded mb-2"><i class="fa fa-laptop fa-4x text-secondary opacity-50"></i></div>
-
                                     <!-- Content Info -->
                                     <div>
-                                        <span class="text-uppercase text-muted fw-bold" style="font-size: 0.7rem;">SKU: SP-{{ p.id }}09 | {{ p.categoria.nombre }}</span>
-                                        <h6 class="fw-bold text-dark mb-2 mt-1" style="height: 38px; overflow: hidden; font-size: 0.95rem;">{{ p.nombre }}</h6>
+                                        <h6 class="fw-bold text-dark mb-1 text-truncate-2" style="height: 38px; overflow: hidden; font-size: 0.85rem;" title="{{ p.nombre }}">{{ p.nombre }}</h6>
+                                        {% set sku_num = p.id * 11 + 30000 %}
+                                        <span class="text-muted d-block mb-2" style="font-size: 0.65rem;">SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}</span>
                                         
-                                        <!-- Star Ratings simulation (Cyberpuerta Style) -->
-                                        <div class="text-warning small mb-2">
-                                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i>
-                                            <span class="text-muted small" style="font-size: 0.75rem;">(12)</span>
+                                        <!-- Star Ratings -->
+                                        {% set stars_c = 0 %}{% set revs_c = 0 %}
+                                        {% if "14700F" in p.nombre %}{% set stars_c = 5 %}{% set revs_c = 4 %}
+                                        {% elif "XZPS650M1B" in p.nombre %}{% set stars_c = 5 %}{% set revs_c = 5 %}
+                                        {% elif "9850X3D" in p.nombre %}{% set stars_c = 5 %}{% set revs_c = 13 %}
+                                        {% elif "ThinkBook" in p.nombre %}{% set stars_c = 5 %}{% set revs_c = 1 %}
+                                        {% elif "LOQ" in p.nombre %}{% set stars_c = 5 %}{% set revs_c = 2 %}
+                                        {% elif p.categoria.nombre in ["Tarjetas de Video", "SSD", "Memorias RAM"] and p.precio > 5000 %}{% set stars_c = 5 %}{% set revs_c = 12 %}
+                                        {% endif %}
+
+                                        {% if stars_c > 0 %}
+                                        <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.7rem;">
+                                            <div>{% for i in range(stars_c) %}<i class="fa fa-star"></i>{% endfor %}</div>
+                                            <span class="rating-badge-pill">{{ revs_c }}</span>
                                         </div>
+                                        {% else %}
+                                        <div class="mb-2" style="height: 16px;"></div>
+                                        {% endif %}
                                         
-                                        <p class="text-muted small mb-3 text-truncate-2" style="height: 34px; overflow: hidden; font-size: 0.8rem;">
+                                        <p class="text-muted small mb-3 text-truncate-2" style="height: 34px; overflow: hidden; font-size: 0.75rem;">
                                             {{ p.descripcion or 'Sin descripción disponible.' }}
                                         </p>
                                     </div>
@@ -332,10 +680,42 @@
                                     <!-- Price and Button Section -->
                                     <div class="border-top pt-2 mt-auto">
                                         <div class="d-flex justify-content-between align-items-baseline mb-2">
-                                            <span class="text-danger fw-bold fs-5">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
-                                            <span class="text-muted text-decoration-line-through small" style="font-size: 0.75rem;">Bs. {{ "{:,.2f}".format(p.precio * 1.1) }}</span>
+                                            {% set show_orig = false %}
+                                            {% if "Helios" in p.nombre %}{% set orig_price = p.precio / 0.88 %}{% set show_orig = true %}
+                                            {% elif "SanDisk" in p.nombre or "Kingston" in p.nombre or "Adata" in p.nombre or "Acer VESTA" in p.nombre or "RX 9070" in p.nombre %}{% set orig_price = p.precio / 0.90 %}{% set show_orig = true %}
+                                            {% elif "ThinkPad" in p.nombre %}{% set orig_price = p.precio / 0.94 %}{% set show_orig = true %}
+                                            {% elif "ThinkBook" in p.nombre or "Aurora" in p.nombre %}{% set orig_price = p.precio / 0.91 %}{% set show_orig = true %}
+                                            {% elif "LOQ" in p.nombre %}{% set orig_price = p.precio / 0.93 %}{% set show_orig = true %}
+                                            {% endif %}
+
+                                            {% if show_orig %}
+                                                <span class="text-muted text-decoration-line-through small" style="font-size: 0.75rem;">Bs. {{ "{:,.2f}".format(orig_price) }}</span>
+                                                <span class="text-orange fw-bold fs-5" style="color: #f58220 !important;">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
+                                            {% else %}
+                                                <span class="text-muted small" style="font-size: 0.75rem; visibility: hidden;">Spacer</span>
+                                                <span class="text-orange fw-bold fs-5" style="color: #f58220 !important;">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
+                                            {% endif %}
                                         </div>
-                                        <button class="btn btn-danger btn-cart-red w-100 fw-bold d-flex align-items-center justify-content-center gap-2 py-2 transition-all hover-scale" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                        
+                                        <div class="d-flex justify-content-between small text-muted mb-2" style="font-size: 0.75rem;">
+                                            {% if "XZPS650M1B" in p.nombre or "5700X" in p.nombre or "9060" in p.nombre or "Legend" in p.nombre or "Aurora" in p.nombre %}
+                                                <span class="text-success"><i class="fa fa-truck"></i> ¡Gratis!</span>
+                                            {% elif "Helios" in p.nombre or "ThinkPad" in p.nombre %}
+                                                <span><i class="fa fa-truck"></i> Bs. 311.00</span>
+                                            {% elif "LOQ" in p.nombre %}
+                                                <span><i class="fa fa-truck"></i> Bs. 211.00</span>
+                                            {% else %}
+                                                <span><i class="fa fa-truck"></i> Bs. 133.00</span>
+                                            {% endif %}
+                                            
+                                            {% if p.stock < 10 %}
+                                                <span class="fw-semibold text-danger">{{ p.stock }} pzas.</span>
+                                            {% else %}
+                                                <span class="fw-semibold text-muted">{{ p.stock }} pzas.</span>
+                                            {% endif %}
+                                        </div>
+
+                                        <button class="btn btn-orange text-white fw-bold w-100 py-2 d-flex align-items-center justify-content-center gap-2 transition-all hover-scale" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
                                             <i class="fa fa-shopping-cart"></i> COMPRAR
                                         </button>
                                     </div>
@@ -370,16 +750,16 @@
                                 <span class="badge bg-danger text-uppercase fw-bold mb-2">10% DESCUENTO</span>
                                 <h5 class="fw-bold mb-1">Cupón: HARDWARE10</h5>
                                 <p class="text-muted small mb-3">Ingresa el código <strong>HARDWARE10</strong> en tu carrito de compras y obtén un 10% de descuento en componentes y repuestos.</p>
-                                <button class="btn btn-sm btn-danger btn-cart-red fw-bold" onclick="copyCoupon('HARDWARE10')">Copiar Código</button>
+                                <button class="btn btn-sm btn-orange text-white fw-bold" onclick="copyCoupon('HARDWARE10')">Copiar Código</button>
                             </div>
                         </div>
                     </div>
                     <!-- Promo 2 -->
                     <div class="col-md-6">
                         <div class="card border rounded-1 p-4 d-flex flex-row align-items-center gap-4 bg-white shadow-sm transition-all hover-scale">
-                            <div class="text-primary"><i class="fa fa-percent fa-4x"></i></div>
+                            <div class="text-primary" style="color: #0054a6 !important;"><i class="fa fa-percent fa-4x"></i></div>
                             <div>
-                                <span class="badge bg-primary text-white text-uppercase fw-bold mb-2">5% DESCUENTO</span>
+                                <span class="badge bg-primary text-white text-uppercase fw-bold mb-2" style="background-color: #0054a6 !important;">5% DESCUENTO</span>
                                 <h5 class="fw-bold mb-1">Cupón: GAMER5</h5>
                                 <p class="text-muted small mb-3">Consigue un 5% de descuento en tu setup aplicando el código <strong>GAMER5</strong> en la casilla de tu carrito virtual.</p>
                                 <button class="btn btn-sm btn-cyber-blue fw-bold" onclick="copyCoupon('GAMER5')">Copiar Código</button>
@@ -391,16 +771,15 @@
 
             <!-- ==================== SECTION 4: SOBRE NOSOTROS (ABOUT US) ==================== -->
             <div class="tab-pane fade animate__animated animate__fadeIn" id="nosotros-sec" role="tabpanel">
-                <!-- History Card -->
                 <div class="card border rounded-1 p-4 mb-4 bg-white shadow-sm">
-                    <h4 class="fw-bold text-cyber-blue mb-3 border-bottom pb-2" style="font-size: 1.3rem;">👥 Quiénes Somos - Shopping-PC Bolivia</h4>
+                    <h4 class="fw-bold text-cyber-blue mb-3 border-bottom pb-2" style="font-size: 1.3rem; color: #0054a6 !important;">👥 Quiénes Somos - Shopping-PC Bolivia</h4>
                     <p class="text-justify text-muted" style="font-size: 0.95rem; line-height: 1.6;">
                         <strong>Shopping-PC</strong> es el portal líder en la distribución, importación y asesoramiento técnico de hardware informático de alto rendimiento en Bolivia. Nos enfocamos en proveer procesadores, placas madre, tarjetas gráficas, sistemas de refrigeración y computadoras portátiles para entusiastas de los videojuegos y profesionales que requieren el máximo rendimiento tecnológico en su trabajo diario.
                     </p>
                     <hr class="my-3">
                     <div class="row g-4 mt-1">
                         <div class="col-md-6">
-                            <h6 class="fw-bold text-cyber-blue"><i class="fa fa-eye"></i> Nuestra Visión</h6>
+                            <h6 class="fw-bold text-cyber-blue" style="color: #0054a6 !important;"><i class="fa fa-eye"></i> Nuestra Visión</h6>
                             <p class="text-muted small text-justify">Establecer el canal e-commerce de hardware informático más confiable de Bolivia, garantizando una excelente logística y soporte técnico oficial para todas las ciudades principales del país.</p>
                         </div>
                         <div class="col-md-6">
@@ -409,41 +788,11 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Team members grid -->
-                <div class="card border rounded-1 p-4 bg-white shadow-sm">
-                    <h4 class="fw-bold text-dark mb-4 text-center" style="font-size: 1.3rem;">👥 Nuestro Equipo Directivo</h4>
-                    <div class="row g-4 text-center">
-                        <div class="col-md-4">
-                            <div class="p-3 bg-light rounded h-100">
-                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.3rem;">RL</div>
-                                <h6 class="fw-bold mb-1">Roly Lázaro</h6>
-                                <span class="badge bg-primary mb-2">CTO & Fundador</span>
-                                <p class="text-muted small mb-0">Sistemas de Alto Rendimiento y Servidores.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="p-3 bg-light rounded h-100">
-                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.3rem;">AM</div>
-                                <h6 class="fw-bold mb-1">Ana Maria</h6>
-                                <span class="badge bg-success mb-2">Directora Comercial</span>
-                                <p class="text-muted small mb-0">Relaciones de Canales de Ventas.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="p-3 bg-light rounded h-100">
-                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.3rem;">CG</div>
-                                <h6 class="fw-bold mb-1">Carlos Gomez</h6>
-                                <span class="badge bg-warning text-dark mb-2">Soporte Técnico</span>
-                                <p class="text-muted small mb-0">Ensamble y Soporte de Hardware.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
         </div>
-    </div>
+    </main>
+
 </div>
 
 <!-- SIDEBAR OFFCANVAS: SHOPPING CART -->
@@ -452,19 +801,19 @@
         <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">🛒 Carrito de Compras</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-3" style="background: #f8fafc;">
         <!-- Cart Items List -->
         <div class="overflow-y-auto flex-grow-1" id="cartItemsList" style="max-height: 55vh;">
             <p class="text-center text-muted my-5">El carrito está vacío.</p>
         </div>
         <!-- Summary and Order Placement -->
-        <div class="border-top pt-3 mt-3">
+        <div class="border-top pt-3 mt-3 bg-white p-3 rounded shadow-sm">
             <!-- Coupon Code -->
             <div class="mb-3">
                 <label class="form-label fw-bold small text-muted">¿Tienes un cupón de descuento?</label>
                 <div class="input-group input-group-sm">
                     <input type="text" class="form-control" id="cartCouponCode" placeholder="Ingresar cupón...">
-                    <button class="btn btn-secondary fw-bold" onclick="applyCoupon()">Aplicar</button>
+                    <button class="btn btn-secondary fw-bold" style="background: #0054a6; border-color: #0054a6;" onclick="applyCoupon()">Aplicar</button>
                 </div>
                 <div id="couponMessage" class="small mt-1 fw-bold text-success d-none"></div>
             </div>
@@ -482,7 +831,7 @@
                 <span class="fs-5 fw-bold text-dark">Total:</span>
                 <span class="fs-4 fw-bold text-success" id="cartTotalVal">Bs. 0.00</span>
             </div>
-            <button class="btn btn-danger btn-cart-red w-100 fw-bold py-2 fs-5 transition-all hover-scale" id="btnCheckout" onclick="openCheckoutModal()" disabled>
+            <button class="btn btn-orange text-white w-100 fw-bold py-2 fs-5 transition-all hover-scale" id="btnCheckout" onclick="openCheckoutModal()" disabled>
                 <i class="fa fa-check"></i> Finalizar Compra
             </button>
         </div>
@@ -532,9 +881,38 @@
 
     document.addEventListener("DOMContentLoaded", function() {
         updateCartUI();
+        startCountdown();
     });
 
-    // Add to cart with SweetAlert2
+    // Countdown Timer (hours, minutes, seconds)
+    function startCountdown() {
+        let hours = 0;
+        let minutes = 51;
+        let seconds = 39;
+
+        setInterval(() => {
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                    if (hours < 0) {
+                        // Reset to 23:59:59 to simulate loop
+                        hours = 23;
+                        minutes = 59;
+                        seconds = 59;
+                    }
+                }
+            }
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+        }, 1000);
+    }
+
+    // Add to cart
     function addToCart(id, name, price) {
         const parsedPrice = parseFloat(price);
         const existingItem = cart.find(item => item.id === id);
@@ -569,6 +947,13 @@
 
     function saveCart() {
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    // Clear Cart
+    function clearCart() {
+        cart = [];
+        saveCart();
+        updateCartUI();
     }
 
     // Update Cart UI
@@ -608,9 +993,9 @@
         let html = '';
         cart.forEach(item => {
             html += `
-                <div class="card border-0 bg-light rounded p-2 mb-2 d-flex flex-row align-items-center justify-content-between shadow-sm animate__animated animate__fadeInUp" style="animation-duration: 0.3s;">
+                <div class="card border-0 bg-white rounded p-2 mb-2 d-flex flex-row align-items-center justify-content-between shadow-sm animate__animated animate__fadeInUp" style="animation-duration: 0.3s;">
                     <div style="width: 55%;">
-                        <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.85rem;">${item.name}</h6>
+                        <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.85rem;" title="${item.name}">${item.name}</h6>
                         <span class="text-success fw-bold small">Bs. ${item.price.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
@@ -668,7 +1053,7 @@
                 icon: 'success',
                 title: 'Cupón Válido',
                 text: 'Se aplicó un 10% de descuento a tu compra.',
-                confirmButtonColor: '#004b93'
+                confirmButtonColor: '#0054a6'
             });
         } else if (code === "GAMER5") {
             appliedDiscountPct = 0.05;
@@ -680,7 +1065,7 @@
                 icon: 'success',
                 title: 'Cupón Válido',
                 text: 'Se aplicó un 5% de descuento a tu compra.',
-                confirmButtonColor: '#004b93'
+                confirmButtonColor: '#0054a6'
             });
         } else {
             appliedDiscountPct = 0.0;
@@ -704,7 +1089,7 @@
             icon: 'success',
             title: 'Código Copiado',
             text: `El cupón ${code} ha sido copiado. ¡Pégalo en tu carrito!`,
-            confirmButtonColor: '#004b93'
+            confirmButtonColor: '#0054a6'
         });
         document.getElementById('cartCouponCode').value = code;
     }
@@ -717,7 +1102,9 @@
         const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
         const discountAmount = subtotal * appliedDiscountPct;
         const total = subtotal - discountAmount;
-        document.getElementById('checkoutTotalVal').innerText = `Bs. ${total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        document.querySelectorAll('#checkoutTotalVal').forEach(el => {
+            el.innerText = `Bs. ${total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        });
 
         setTimeout(() => {
             var myModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
@@ -801,23 +1188,19 @@
         });
     }
 
-    function clearCart() {
-        cart = [];
-        appliedDiscountPct = 0.0;
-        currentCoupon = "";
-        saveCart();
-        updateCartUI();
-        document.getElementById('checkoutForm').reset();
-        document.getElementById('couponMessage').classList.add('d-none');
-        document.getElementById('cartCouponCode').value = '';
-    }
-
     // Live search filter
     function filterProducts() {
         const query = document.getElementById('productSearch').value.trim().toLowerCase();
         const items = document.getElementsByClassName('product-item-container');
-        const grid = document.getElementById('productsGrid');
         const noFoundDiv = document.getElementById('noProductsFound');
+        
+        // Auto switch to Productos tab if they start typing
+        if (query.length > 0) {
+            const prodTab = document.getElementById('productos-tab');
+            if (prodTab && !prodTab.classList.contains('active')) {
+                prodTab.click();
+            }
+        }
         
         let foundAny = false;
 
@@ -842,25 +1225,25 @@
 </script>
 
 <style>
-    /* CYBERPUERTA BLUE & RED STYLE SHEET */
-    .cyber-storefront {
+    /* CYBERPUERTA BLUE & ORANGE THEME STYLE */
+    .cyberpuerta-wrapper {
         font-family: 'Outfit', sans-serif !important;
         background-color: #f4f6f8;
         min-height: 100vh;
     }
     
-    /* Cyberpuerta Deep Blue */
+    /* Cyberpuerta Deep Blue logo & headers */
     .bg-cyber-blue {
-        background-color: #004b93 !important;
+        background-color: #0054a6 !important;
     }
     .border-cyber-blue {
-        border-color: #004b93 !important;
+        border-color: #0054a6 !important;
     }
     .text-cyber-blue {
-        color: #004b93 !important;
+        color: #0054a6 !important;
     }
     .btn-cyber-blue {
-        background-color: #004b93 !important;
+        background-color: #0054a6 !important;
         color: #ffffff !important;
         border: none;
     }
@@ -868,42 +1251,100 @@
         background-color: #00366a !important;
     }
 
-    /* Cyberpuerta Red Button for actions */
-    .btn-cart-red {
-        background-color: #df0000 !important;
-        border-color: #df0000 !important;
-        color: #ffffff !important;
+    .logo-text {
+        font-family: 'Outfit', sans-serif; 
+        letter-spacing: -1.5px; 
+        color: #0054a6 !important;
+        font-size: 2.2rem;
+        font-weight: 800 !important;
     }
-    .btn-cart-red:hover {
-        background-color: #b30000 !important;
-        border-color: #b30000 !important;
+
+    /* Cyberpuerta door logo element */
+    .logo-door {
+        width: 26px;
+        height: 38px;
+        background-color: #0054a6;
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+        margin-left: 2px;
+        position: relative;
+        display: inline-block;
+    }
+    .logo-door-inner {
+        width: 4px;
+        height: 4px;
+        background-color: #ffffff;
+        border-radius: 50%;
+        position: absolute;
+        top: 18px;
+        right: 4px;
+    }
+
+    /* Cyberpuerta Orange Action buttons */
+    .btn-orange {
+        background-color: #f58220 !important;
+        border-color: #f58220 !important;
+        color: #ffffff !important;
+        border-radius: 3px !important;
+    }
+    .btn-orange:hover {
+        background-color: #d86c18 !important;
+        border-color: #d86c18 !important;
+    }
+    .text-orange {
+        color: #f58220 !important;
     }
 
     /* Product Card Styling */
-    .product-card {
-        border: 1px solid #e0e0e0 !important;
+    .product-cyber-card {
+        border: 1px solid #e2e8f0 !important;
         border-radius: 4px !important;
+        background-color: #ffffff;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
     }
-    .product-card:hover {
-        border-color: #004b93 !important;
-        box-shadow: 0 .25rem .75rem rgba(0,75,147,.1) !important;
-    }
-    .deal-card {
-        border: 1px solid #e0e0e0 !important;
-        border-radius: 4px !important;
-    }
-    .deal-card:hover {
-        border-color: #df0000 !important;
-        box-shadow: 0 .25rem .75rem rgba(223,0,0,.1) !important;
+    .product-cyber-card:hover {
+        border-color: #f58220 !important;
+        box-shadow: 0 .25rem 1rem rgba(245,130,32,0.15) !important;
     }
 
-    /* Tabs navbar overrides */
-    .navbar-nav .nav-link {
-        font-size: 0.85rem;
-        letter-spacing: 0.5px;
+    .rating-badge-pill {
+        border: 1px solid #0054a6; 
+        color: #0054a6; 
+        border-radius: 50px; 
+        padding: 1px 8px; 
+        font-size: 0.65rem; 
+        font-weight: bold; 
+        margin-left: 5px;
     }
-    .navbar-nav .nav-link.active {
-        background-color: #00366a !important;
+
+    .timer-box {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        padding: 5px 12px;
+        min-width: 60px;
+    }
+
+    /* Navigation styling */
+    .nav-tabs .nav-link {
+        font-size: 0.88rem;
+        letter-spacing: 0.3px;
+        border: none;
+        border-bottom: 3px solid transparent;
+        color: #4a5568 !important;
+    }
+    .nav-tabs .nav-link.active {
+        border-bottom: 3px solid #0054a6 !important;
+        color: #0054a6 !important;
+        background: transparent !important;
+    }
+
+    .search-bar-container {
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    .search-bar-container input {
+        border-color: #e2e8f0;
     }
 
     .transition-all {
@@ -920,6 +1361,14 @@
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
+    }
+    
+    .list-group-item.active {
+        background-color: #0054a6 !important;
+        border-color: #0054a6 !important;
+    }
+    .header-login-btn:hover span.text-primary {
+        text-decoration: underline;
     }
 </style>
 {% endblock %}
