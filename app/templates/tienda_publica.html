@@ -46,7 +46,7 @@
                         </div>
                     </a>
                     <!-- Cart trigger -->
-                    <button class="btn btn-white border d-flex align-items-center gap-2 py-2 px-3 shadow-sm hover-scale transition-all" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" style="border-radius: 6px; background: #ffffff;">
+                    <button class="btn btn-white border d-flex align-items-center gap-2 py-2 px-3 shadow-sm hover-scale transition-all" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" style="border-radius: 6px; background: var(--card-bg);">
                         <span class="text-primary fs-4" style="color: #0054a6 !important;"><i class="fa fa-shopping-cart"></i></span>
                         <div class="text-start small d-none d-md-block">
                             <span class="text-muted d-block" style="font-size: 0.7rem; line-height: 1;">Tu carrito</span>
@@ -60,35 +60,75 @@
     </header>
 
     <!-- 2. NAVBAR WITH CATEGORIES AND NAVIGATION -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-2 shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-2 shadow-sm nav-subheader">
         <div class="container">
-            <div class="collapse navbar-collapse d-flex justify-content-between align-items-center w-100">
-                <!-- Tabs and Menu -->
-                <ul class="nav nav-tabs border-0" id="storeTabs" role="tablist">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <!-- Left: Categories Dropdown -->
+                <div class="dropdown">
+                    <button class="btn btn-white border d-flex align-items-center gap-2 py-2 px-3 fw-bold text-dark shadow-sm dropdown-toggle" type="button" id="categoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="border-radius: 6px; font-size: 0.85rem; background: var(--card-bg);">
+                        <i class="fa fa-bars text-primary" style="color: #0054a6 !important;"></i> Categorías
+                    </button>
+                    <ul class="dropdown-menu border-0 shadow-lg p-2" aria-labelledby="categoriesDropdown" style="border-radius: 8px;">
+                        <li><a class="dropdown-item fw-semibold py-2" href="/tienda/">📁 Todas las Categorías</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        {% for cat in categorias %}
+                        <li><a class="dropdown-item fw-semibold py-2" href="/tienda/categoria/{{ cat.id }}">📁 {{ cat.nombre }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Center: Navigation Links -->
+                <ul class="nav border-0 d-flex gap-2" id="storeTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link {% if not cat_id %}active{% endif %} border-0 fw-bold px-3 py-2 text-dark" id="inicio-tab" data-bs-toggle="tab" data-bs-target="#inicio-sec" type="button" role="tab">
-                            🏠 Inicio
+                            Inicio
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link {% if cat_id %}active{% endif %} border-0 fw-bold px-3 py-2 text-dark" id="productos-tab" data-bs-toggle="tab" data-bs-target="#productos-sec" type="button" role="tab">
-                            💻 Productos
+                            Productos
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link border-0 fw-bold px-3 py-2 text-dark" id="configurador-tab" data-bs-toggle="tab" data-bs-target="#configurador-sec" type="button" role="tab">
+                            Configurador de PC
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link border-0 fw-bold px-3 py-2 text-dark" id="promociones-tab" data-bs-toggle="tab" data-bs-target="#promociones-sec" type="button" role="tab">
-                            🔥 Promociones
+                            Promociones
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link border-0 fw-bold px-3 py-2 text-dark" id="nosotros-tab" data-bs-toggle="tab" data-bs-target="#nosotros-sec" type="button" role="tab">
-                            👥 Nosotros
+                            Ventas empresariales
                         </button>
                     </li>
                 </ul>
+
+                <!-- Right: Theme Switcher & Support Helpline -->
                 <div class="d-flex align-items-center gap-3">
-                    <span class="text-danger fw-bold small"><i class="fa fa-percent"></i> Semana de Hardware</span>
-                    <span class="badge bg-warning text-dark fw-bold">Precios en Bs.</span>
+                    <!-- Dark/Light Theme Switch Toggle Button -->
+                    <button class="btn btn-light rounded-circle shadow-sm border p-2 text-dark hover-scale transition-all" onclick="toggleTheme()" type="button" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: var(--light-bg);">
+                        <i class="fa fa-moon-o fs-5" id="themeIcon"></i>
+                    </button>
+
+                    <!-- Help Helpline dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-light border rounded-circle shadow-sm p-2 text-dark dropdown-toggle no-arrow hover-scale transition-all" type="button" id="helpDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: var(--light-bg);">
+                            <i class="fa fa-headset fs-5"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end border-0 shadow-lg p-3 text-center" aria-labelledby="helpDropdown" style="width: 250px; border-radius: 8px;">
+                            <h6 class="fw-bold text-dark mb-2">📞 Soporte y Ventas</h6>
+                            <p class="text-muted small mb-3">¿Necesitas ayuda con tu pedido o cotizaciones?</p>
+                            <span class="badge bg-primary fs-6 py-2 px-3 w-100" style="background-color: #0054a6 !important;">
+                                <i class="fa fa-phone"></i> +591 777-88899
+                            </span>
+                            <span class="badge bg-success fs-6 py-2 px-3 w-100 mt-2">
+                                <i class="fa fa-whatsapp"></i> Chat en Línea
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -111,7 +151,7 @@
                                 <p class="small text-white-50">Equipos ASUS ROG Strix, componentes de última generación e importación directa.</p>
                             </div>
                             <span class="fs-1 animate__animated animate__pulse animate__infinite"><i class="fa fa-desktop"></i></span>
-                            <button class="btn btn-warning fw-bold w-100" onclick="document.getElementById('productos-tab').click()" style="background-color: #f58220; border-color: #f58220; color: white;">Ver Catálogo</button>
+                            <button class="btn btn-warning fw-bold w-100" onclick="document.getElementById('configurador-tab').click()" style="background-color: #f58220; border-color: #f58220; color: white;">Armar PC</button>
                         </div>
                     </div>
                     <!-- Center: Carousel Banner -->
@@ -319,7 +359,6 @@
                             <div class="row g-3">
                                 {% for p in productos_todos if p.categoria.nombre == "Procesadores" %}
                                 <div class="col-lg-2 col-md-4 col-sm-6">
-                                    <!-- Render product card -->
                                     <div class="card p-2 border rounded-1 h-100 d-flex flex-column justify-content-between position-relative product-cyber-card transition-all shadow-sm" style="font-size: 0.8rem;">
                                         <span class="position-absolute top-0 start-0 m-2 badge bg-warning text-dark fw-bold" style="font-size: 0.6rem; padding: 2px 4px;">Destacado ★</span>
                                         <span class="position-absolute top-0 end-0 m-2 small fw-bold text-muted" style="font-size: 0.65rem;">{{ p.proveedor.nombre }}</span>
@@ -393,7 +432,6 @@
                                             {% set sku_num = p.id * 11 + 30000 %}
                                             <span class="text-muted d-block mb-2" style="font-size: 0.6rem;">SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}</span>
                                             
-                                            <!-- Stars -->
                                             <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.65rem;">
                                                 <div><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                                                 <span class="rating-badge-pill" style="font-size: 0.55rem; padding: 0px 4px;">12</span>
@@ -451,7 +489,6 @@
                                             {% set sku_num = p.id * 11 + 30000 %}
                                             <span class="text-muted d-block mb-2" style="font-size: 0.6rem;">SKU: SP-{{ p.proveedor.nombre[:3]|upper }}-{{ sku_num }}</span>
                                             
-                                            <!-- Stars -->
                                             <div class="text-warning small mb-2 d-flex align-items-center" style="font-size: 0.65rem;">
                                                 <div><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                                                 <span class="rating-badge-pill" style="font-size: 0.55rem; padding: 0px 4px;">12</span>
@@ -739,7 +776,108 @@
                 </div>
             </div>
 
-            <!-- ==================== SECTION 3: PROMOCIONES (PROMOTIONS) ==================== -->
+            <!-- ==================== SECTION 3: CONFIGURADOR DE PC ==================== -->
+            <div class="tab-pane fade animate__animated animate__fadeIn" id="configurador-sec" role="tabpanel">
+                <div class="bg-white p-4 rounded border shadow-sm mb-4">
+                    <div class="border-bottom pb-2 mb-4">
+                        <h4 class="fw-bold text-dark mb-1">💻 Armar tu PC a Medida - Configurador Interactivo</h4>
+                        <p class="text-muted mb-0 small">Selecciona los componentes de tu setup gaming o profesional directamente desde nuestro inventario real. El total se calculará de forma dinámica.</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Selectors form -->
+                        <div class="col-lg-8">
+                            <div class="row g-3">
+                                <!-- CPU -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark"><i class="fa fa-microchip text-primary"></i> 1. Procesador (CPU)</label>
+                                    <select class="form-select pc-builder-select" id="cpu-select" onchange="calculatePCBuilderTotal()">
+                                        <option value="" data-price="0">-- Seleccionar Procesador --</option>
+                                        {% for p in productos_todos if p.categoria.nombre == "Procesadores" %}
+                                            <option value="{{ p.id }}" data-price="{{ p.precio }}">{{ p.nombre }} - Bs. {{ "{:,.2f}".format(p.precio) }} (Stock: {{ p.stock }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <!-- GPU -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark"><i class="fa fa-gamepad text-primary"></i> 2. Tarjeta de Video (GPU)</label>
+                                    <select class="form-select pc-builder-select" id="gpu-select" onchange="calculatePCBuilderTotal()">
+                                        <option value="" data-price="0">-- Seleccionar Tarjeta de Video --</option>
+                                        {% for p in productos_todos if p.categoria.nombre == "Tarjetas de Video" %}
+                                            <option value="{{ p.id }}" data-price="{{ p.precio }}">{{ p.nombre }} - Bs. {{ "{:,.2f}".format(p.precio) }} (Stock: {{ p.stock }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <!-- RAM -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark"><i class="fa fa-bars text-primary" style="transform: rotate(90deg); display: inline-block;"></i> 3. Memoria RAM</label>
+                                    <select class="form-select pc-builder-select" id="ram-select" onchange="calculatePCBuilderTotal()">
+                                        <option value="" data-price="0">-- Seleccionar Memoria RAM --</option>
+                                        {% for p in productos_todos if p.categoria.nombre == "Memorias RAM" %}
+                                            <option value="{{ p.id }}" data-price="{{ p.precio }}">{{ p.nombre }} - Bs. {{ "{:,.2f}".format(p.precio) }} (Stock: {{ p.stock }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <!-- Case -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark"><i class="fa fa-server text-primary"></i> 4. Gabinete (Chasis)</label>
+                                    <select class="form-select pc-builder-select" id="case-select" onchange="calculatePCBuilderTotal()">
+                                        <option value="" data-price="0">-- Seleccionar Gabinete --</option>
+                                        {% for p in productos_todos if p.categoria.nombre == "Gabinetes" %}
+                                            <option value="{{ p.id }}" data-price="{{ p.precio }}">{{ p.nombre }} - Bs. {{ "{:,.2f}".format(p.precio) }} (Stock: {{ p.stock }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <!-- PSU -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark"><i class="fa fa-plug text-primary"></i> 5. Fuente de Poder</label>
+                                    <select class="form-select pc-builder-select" id="psu-select" onchange="calculatePCBuilderTotal()">
+                                        <option value="" data-price="0">-- Seleccionar Fuente de Poder --</option>
+                                        {% for p in productos_todos if p.categoria.nombre == "Fuentes de Poder" %}
+                                            <option value="{{ p.id }}" data-price="{{ p.precio }}">{{ p.nombre }} - Bs. {{ "{:,.2f}".format(p.precio) }} (Stock: {{ p.stock }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <!-- SSD -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark"><i class="fa fa-hdd-o text-primary"></i> 6. Almacenamiento (SSD)</label>
+                                    <select class="form-select pc-builder-select" id="ssd-select" onchange="calculatePCBuilderTotal()">
+                                        <option value="" data-price="0">-- Seleccionar SSD --</option>
+                                        {% for p in productos_todos if p.categoria.nombre == "SSD" %}
+                                            <option value="{{ p.id }}" data-price="{{ p.precio }}">{{ p.nombre }} - Bs. {{ "{:,.2f}".format(p.precio) }} (Stock: {{ p.stock }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sticky Summary -->
+                        <div class="col-lg-4">
+                            <div class="card p-3 border rounded shadow-sm bg-light h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-3"><i class="fa fa-list-alt"></i> Resumen de Armado</h5>
+                                    <div id="pcBuilderSummaryItems" class="small text-muted mb-4">
+                                        <p class="text-center py-4">Selecciona los componentes a la izquierda para ver el resumen detallado de precios.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <hr class="my-2">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="fw-bold text-dark">Total Estimado:</span>
+                                        <h4 class="fw-bold text-success mb-0" id="pcBuilderTotalText">Bs. 0.00</h4>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-secondary w-50 fw-bold py-2" onclick="resetPCBuilder()"><i class="fa fa-refresh"></i> Limpiar</button>
+                                        <button class="btn btn-orange text-white w-50 fw-bold py-2" id="btnPCBuilderAdd" onclick="addPCToCart()" disabled><i class="fa fa-shopping-cart"></i> Comprar Kit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SECTION 4: PROMOCIONES (PROMOTIONS) ==================== -->
             <div class="tab-pane fade animate__animated animate__fadeIn" id="promociones-sec" role="tabpanel">
                 <div class="row g-4">
                     <!-- Promo 1 -->
@@ -769,7 +907,7 @@
                 </div>
             </div>
 
-            <!-- ==================== SECTION 4: SOBRE NOSOTROS (ABOUT US) ==================== -->
+            <!-- ==================== SECTION 5: SOBRE NOSOTROS (ABOUT US) ==================== -->
             <div class="tab-pane fade animate__animated animate__fadeIn" id="nosotros-sec" role="tabpanel">
                 <div class="card border rounded-1 p-4 mb-4 bg-white shadow-sm">
                     <h4 class="fw-bold text-cyber-blue mb-3 border-bottom pb-2" style="font-size: 1.3rem; color: #0054a6 !important;">👥 Quiénes Somos - Shopping-PC Bolivia</h4>
@@ -801,7 +939,7 @@
         <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">🛒 Carrito de Compras</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body d-flex flex-column justify-content-between p-3" style="background: #f8fafc;">
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-3" style="background: var(--light-bg);">
         <!-- Cart Items List -->
         <div class="overflow-y-auto flex-grow-1" id="cartItemsList" style="max-height: 55vh;">
             <p class="text-center text-muted my-5">El carrito está vacío.</p>
@@ -880,9 +1018,35 @@
     let currentCoupon = "";
 
     document.addEventListener("DOMContentLoaded", function() {
+        // Load Theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+        updateThemeUI();
         updateCartUI();
         startCountdown();
     });
+
+    // Theme Toggle Function
+    function toggleTheme() {
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateThemeUI();
+    }
+
+    function updateThemeUI() {
+        const isDark = document.body.classList.contains('dark-theme');
+        const themeIcon = document.getElementById('themeIcon');
+        if (themeIcon) {
+            if (isDark) {
+                themeIcon.className = "fa fa-sun-o fs-5 text-warning";
+            } else {
+                themeIcon.className = "fa fa-moon-o fs-5 text-dark";
+            }
+        }
+    }
 
     // Countdown Timer (hours, minutes, seconds)
     function startCountdown() {
@@ -1263,14 +1427,160 @@
             noFoundDiv.classList.remove('d-none');
         }
     }
+
+    // Interactive PC Builder JavaScript Functions
+    function calculatePCBuilderTotal() {
+        let total = 0;
+        let summaryHtml = '';
+        const selects = document.querySelectorAll('.pc-builder-select');
+        
+        selects.forEach(select => {
+            if (select.value) {
+                const selectedOption = select.options[select.selectedIndex];
+                const price = parseFloat(selectedOption.getAttribute('data-price') || 0);
+                const name = selectedOption.text.split(' - ')[0];
+                const label = select.previousElementSibling.innerText;
+                
+                total += price;
+                summaryHtml += `
+                    <div class="d-flex justify-content-between mb-1 pb-1 border-bottom-dashed">
+                        <span><strong>${label.split('.')[1] || label}:</strong> ${name}</span>
+                        <span class="fw-semibold text-dark">Bs. ${price.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
+                    </div>
+                `;
+            }
+        });
+
+        const summaryBox = document.getElementById('pcBuilderSummaryItems');
+        if (summaryHtml === '') {
+            summaryBox.innerHTML = '<p class="text-center py-4">Selecciona los componentes a la izquierda para ver el resumen detallado de precios.</p>';
+        } else {
+            summaryBox.innerHTML = summaryHtml;
+        }
+
+        document.getElementById('pcBuilderTotalText').innerText = `Bs. ${total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        document.getElementById('btnPCBuilderAdd').disabled = total === 0;
+    }
+
+    function resetPCBuilder() {
+        const selects = document.querySelectorAll('.pc-builder-select');
+        selects.forEach(select => {
+            select.value = "";
+        });
+        calculatePCBuilderTotal();
+    }
+
+    function addPCToCart() {
+        const selects = document.querySelectorAll('.pc-builder-select');
+        let count = 0;
+        selects.forEach(select => {
+            if (select.value) {
+                const selectedOption = select.options[select.selectedIndex];
+                const id = select.value;
+                const name = selectedOption.text.split(' - ')[0];
+                const price = parseFloat(selectedOption.getAttribute('data-price'));
+                
+                addToCartSilently(id, name, price);
+                count++;
+            }
+        });
+        
+        if (count > 0) {
+            saveCart();
+            updateCartUI();
+            Swal.fire({
+                icon: 'success',
+                title: 'Kit Agregado',
+                text: `Se han agregado ${count} componentes de tu PC configurada al carrito de compras.`,
+                confirmButtonColor: '#0054a6'
+            });
+            resetPCBuilder();
+        }
+    }
+
+    function addToCartSilently(id, name, price) {
+        const parsedPrice = parseFloat(price);
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: id,
+                name: name,
+                price: parsedPrice,
+                quantity: 1
+            });
+        }
+    }
 </script>
 
 <style>
     /* CYBERPUERTA BLUE & ORANGE THEME STYLE */
     .cyberpuerta-wrapper {
         font-family: 'Outfit', sans-serif !important;
-        background-color: #f4f6f8;
+        background-color: var(--bg-primary);
+        color: var(--text-color);
         min-height: 100vh;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* CSS variables mapping */
+    :root {
+        --bg-primary: #f4f6f8;
+        --card-bg: #ffffff;
+        --text-color: #2d3748;
+        --border-color: #e2e8f0;
+        --light-bg: #f8fafc;
+        --card-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    body.dark-theme {
+        --bg-primary: #0f172a;
+        --card-bg: #1e293b;
+        --text-color: #f1f5f9;
+        --border-color: #334155;
+        --light-bg: #0f172a;
+        --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+    }
+
+    body {
+        background-color: var(--bg-primary) !important;
+        color: var(--text-color) !important;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.dark-theme .text-muted, body.dark-theme .text-secondary {
+        color: #94a3b8 !important;
+    }
+    body.dark-theme .bg-light {
+        background-color: #0f172a !important;
+    }
+    body.dark-theme .form-control, body.dark-theme .form-select {
+        background-color: #0f172a;
+        color: #f1f5f9;
+        border-color: #334155;
+    }
+    body.dark-theme .form-control::placeholder {
+        color: #64748b;
+    }
+    body.dark-theme .dropdown-menu {
+        background-color: #1e293b;
+        border-color: #334155;
+    }
+    body.dark-theme .dropdown-item {
+        color: #f1f5f9;
+    }
+    body.dark-theme .dropdown-item:hover {
+        background-color: #334155;
+    }
+    body.dark-theme .modal-content {
+        background-color: #1e293b;
+        color: #f1f5f9;
+    }
+
+    .border-bottom-dashed {
+        border-bottom: 1px dashed var(--border-color);
     }
     
     /* Cyberpuerta Deep Blue logo & headers */
@@ -1336,12 +1646,20 @@
         color: #f58220 !important;
     }
 
+    .bg-white, header.bg-white, nav.bg-white {
+        background-color: var(--card-bg) !important;
+        border-color: var(--border-color) !important;
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
     /* Product Card Styling */
-    .product-cyber-card {
-        border: 1px solid #e2e8f0 !important;
+    .card, .product-cyber-card {
+        background-color: var(--card-bg) !important;
+        color: var(--text-color) !important;
+        border: 1px solid var(--border-color) !important;
         border-radius: 4px !important;
-        background-color: #ffffff;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+        box-shadow: var(--card-shadow) !important;
+        transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .product-cyber-card:hover {
         border-color: #f58220 !important;
@@ -1359,22 +1677,23 @@
     }
 
     .timer-box {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: var(--light-bg);
+        border: 1px solid var(--border-color);
         border-radius: 4px;
         padding: 5px 12px;
         min-width: 60px;
+        transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     /* Navigation styling */
-    .nav-tabs .nav-link {
+    .nav-subheader .nav-link {
         font-size: 0.88rem;
         letter-spacing: 0.3px;
         border: none;
         border-bottom: 3px solid transparent;
-        color: #4a5568 !important;
+        color: var(--text-color) !important;
     }
-    .nav-tabs .nav-link.active {
+    .nav-subheader .nav-link.active {
         border-bottom: 3px solid #0054a6 !important;
         color: #0054a6 !important;
         background: transparent !important;
@@ -1385,7 +1704,9 @@
         overflow: hidden;
     }
     .search-bar-container input {
-        border-color: #e2e8f0;
+        border-color: var(--border-color);
+        background: var(--card-bg);
+        color: var(--text-color);
     }
 
     .transition-all {
@@ -1404,12 +1725,21 @@
         overflow: hidden;
     }
     
+    .list-group-item {
+        background: var(--card-bg);
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
     .list-group-item.active {
         background-color: #0054a6 !important;
         border-color: #0054a6 !important;
+        color: #ffffff !important;
     }
     .header-login-btn:hover span.text-primary {
         text-decoration: underline;
+    }
+    .no-arrow::after {
+        display: none !important;
     }
 </style>
 {% endblock %}
