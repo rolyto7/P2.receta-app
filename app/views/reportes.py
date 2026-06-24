@@ -114,7 +114,7 @@ class GraficasView(BaseView):
     route_base = "/graficas"
 
     @expose("/")
-    def show_charts(self):
+    def list(self):
         # Fetch data for Chart 1: Stock by Category
         sql_stock = """
         SELECT c.nombre, SUM(p.stock) AS total_stock
