@@ -19,11 +19,11 @@ def setup_roles_and_users(appbuilder):
     # 2. Grant permissions to Supervisor and Usuario roles
     supervisor_views = [
         "ProductoView", "ProveedorView", "PedidoView", "DetallePedidoView", 
-        "ReportesView", "GraficasView"
+        "ReportesView", "GraficasView", "TiendaPublicaView"
     ]
     usuario_views = [
         "ProductoView", "PedidoView", "DetallePedidoView", 
-        "ReportesView", "GraficasView"
+        "ReportesView", "GraficasView", "TiendaPublicaView"
     ]
     
     # Clear existing permissions to avoid duplicate entries
@@ -51,12 +51,14 @@ def setup_roles_and_users(appbuilder):
     supervisor_menus = [
         "Catálogo", "Productos", "Compras", "Proveedores", "Ventas", "Pedidos", "Reportes", "Panel de Estadísticas",
         "Productos por Categoría", "Ventas por Cliente", "Pedidos por Estado",
-        "Gráfica: Stock por Categoría", "Gráfica: Ventas por Cliente", "Gráfica: Productos más Vendidos"
+        "Gráfica: Stock por Categoría", "Gráfica: Ventas por Cliente", "Gráfica: Productos más Vendidos",
+        "Tienda Pública"
     ]
     usuario_menus = [
         "Catálogo", "Productos", "Ventas", "Pedidos", "Reportes", "Panel de Estadísticas",
         "Productos por Categoría", "Ventas por Cliente", "Pedidos por Estado",
-        "Gráfica: Stock por Categoría", "Gráfica: Ventas por Cliente", "Gráfica: Productos más Vendidos"
+        "Gráfica: Stock por Categoría", "Gráfica: Ventas por Cliente", "Gráfica: Productos más Vendidos",
+        "Tienda Pública"
     ]
     
     for pv in pvs:
@@ -68,6 +70,21 @@ def setup_roles_and_users(appbuilder):
             if view_name in usuario_menus:
                 sm.add_permission_role(role_usuario, pv)
                 
+    # Configure Public role for unauthenticated storefront access
+    role_public = sm.find_role("Public")
+    if not role_public:
+        role_public = sm.add_role("Public")
+    
+    # Grant can_list permission on TiendaPublicaView to Public role
+    pv_public = sm.find_permission_view_menu("can_list", "TiendaPublicaView")
+    if pv_public:
+        sm.add_permission_role(role_public, pv_public)
+        
+    # Grant menu access so they can see it in navbar
+    pv_menu = sm.find_permission_view_menu("menu_access", "Tienda Pública")
+    if pv_menu:
+        sm.add_permission_role(role_public, pv_menu)
+
     # 3. Create Users with password 'admin123'
     # Admin User
     user_admin = sm.find_user(username="Admin")
@@ -204,6 +221,10 @@ def create_app() -> Flask:
         from app.views.cliente_view import ClienteView
         from app.views.pedido_view import PedidoView
         from app.views.reportes import ReportesView, GraficasView
+        from app.views.tienda_view import TiendaPublicaView
+
+        # Register public storefront view
+        appbuilder.add_view(TiendaPublicaView, "Tienda Pública", icon="fa-shopping-bag")
 
         # Register standard views in menu
         appbuilder.add_view(ProductoView, "Productos", icon="fa-laptop", category="Catálogo")
