@@ -1,155 +1,194 @@
 {% extends "appbuilder/base.html" %}
 
 {% block content %}
-<div class="container py-4">
-    
-    <!-- Top Store Navigation Bar and Cart Trigger -->
-    <div class="row align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+<!-- Google Fonts (Outfit) & Animate.css -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<!-- SweetAlert2 for Premium Popups -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="storefront-body animate__animated animate__fadeIn">
+    <!-- Top Navigation and Cart Control -->
+    <div class="row align-items-center mb-4 bg-white p-3 rounded-3 shadow-sm border">
         <div class="col-md-3">
-            <h4 class="fw-bold text-primary mb-0"><i class="fa fa-shopping-bag"></i> Shopping-PC</h4>
+            <h4 class="fw-bold text-primary mb-0 d-flex align-items-center gap-2">
+                <i class="fa fa-shopping-bag"></i> <span>Shopping-PC</span>
+            </h4>
         </div>
         <div class="col-md-6 my-2 my-md-0">
-            <!-- Tabs Navigation Pills -->
+            <!-- Tabs Menu -->
             <ul class="nav nav-pills justify-content-center" id="storeTabs" role="tablist">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active fw-bold py-2 px-3" id="inicio-tab" data-bs-toggle="tab" data-bs-target="#inicio-sec" type="button" role="tab" aria-controls="inicio" aria-selected="true">
+                    <button class="nav-link active fw-bold py-2 px-3 transition-all" id="inicio-tab" data-bs-toggle="tab" data-bs-target="#inicio-sec" type="button" role="tab">
                         🏠 Inicio
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-bold py-2 px-3" id="productos-tab" data-bs-toggle="tab" data-bs-target="#productos-sec" type="button" role="tab" aria-controls="productos" aria-selected="false">
+                    <button class="nav-link fw-bold py-2 px-3 transition-all" id="productos-tab" data-bs-toggle="tab" data-bs-target="#productos-sec" type="button" role="tab">
                         💻 Productos
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-bold py-2 px-3" id="promociones-tab" data-bs-toggle="tab" data-bs-target="#promociones-sec" type="button" role="tab" aria-controls="promociones" aria-selected="false">
+                    <button class="nav-link fw-bold py-2 px-3 transition-all" id="promociones-tab" data-bs-toggle="tab" data-bs-target="#promociones-sec" type="button" role="tab">
                         🔥 Promociones
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-bold py-2 px-3" id="nosotros-tab" data-bs-toggle="tab" data-bs-target="#nosotros-sec" type="button" role="tab" aria-controls="nosotros" aria-selected="false">
+                    <button class="nav-link fw-bold py-2 px-3 transition-all" id="nosotros-tab" data-bs-toggle="tab" data-bs-target="#nosotros-sec" type="button" role="tab">
                         👥 Nosotros
                     </button>
                 </li>
             </ul>
         </div>
         <div class="col-md-3 text-end">
-            <!-- Cart Button Triggering Offcanvas -->
-            <button class="btn btn-success fw-bold py-2 px-3 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+            <!-- Floating Cart Trigger -->
+            <button class="btn btn-success fw-bold py-2 px-3 position-relative transition-all hover-scale" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
                 <i class="fa fa-shopping-cart"></i> Carrito
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartBadgeCount">0</span>
             </button>
         </div>
     </div>
 
-    <!-- Toast Notification Container for Cart Actions -->
-    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
-        <div id="cartToast" class="toast align-items-center text-white bg-success border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body fw-bold" id="toastMessage">
-                    🛒 ¡Producto agregado al carrito!
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Tab Sections Container -->
+    <!-- Tab Sections -->
     <div class="tab-content" id="storeTabContent">
         
-        <!-- SECTION 1: INICIO (HOME) -->
-        <div class="tab-pane fade show active" id="inicio-sec" role="tabpanel" aria-labelledby="inicio-tab">
-            <!-- Hero Promo Banner -->
-            <div class="p-5 text-white rounded-3 shadow-sm mb-4 position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
-                <div class="position-absolute end-0 bottom-0 opacity-10 text-white" style="font-size: 11rem; transform: translate(10%, 20%); pointer-events: none;">
-                    <i class="fa fa-desktop"></i>
+        <!-- ==================== SECTION 1: INICIO (HOME) ==================== -->
+        <div class="tab-pane fade show active" id="inicio-sec" role="tabpanel">
+            
+            <!-- Hero Carousel Slider -->
+            <div id="heroCarousel" class="carousel slide mb-4 rounded-3 shadow-sm overflow-hidden" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
                 </div>
-                <div class="position-relative z-1">
-                    <span class="badge bg-warning text-dark mb-2 fw-bold text-uppercase">Shopping-PC Bolivia</span>
-                    <h1 class="display-4 fw-bold">El Mejor Hardware del País</h1>
-                    <p class="col-md-8 fs-5 text-white-50">Encuentra los procesadores, tarjetas gráficas y ordenadores portátiles de mayor demanda con garantía total en Bolivia.</p>
-                    <button class="btn btn-warning fw-bold px-4 py-2 mt-2" onclick="document.getElementById('productos-tab').click()">🛠️ Ver Catálogo de Productos</button>
+                <div class="carousel-inner" style="height: 380px;">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active h-100" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+                        <div class="container h-100 d-flex align-items-center p-5">
+                            <div class="text-white col-lg-8 animate__animated animate__fadeInLeft">
+                                <span class="badge bg-warning text-dark mb-2 fw-bold text-uppercase">Gaming & Laptops</span>
+                                <h1 class="display-5 fw-bold">Laptops de Alto Rendimiento</h1>
+                                <p class="fs-5 text-white-50">Equipos gamers ASUS ROG, TUF y portátiles corporativos con garantía real en Bolivia.</p>
+                                <button class="btn btn-warning fw-bold px-4 py-2 mt-2 transition-all hover-scale" onclick="document.getElementById('productos-tab').click()">🛠️ Explorar Laptops</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-item h-100" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+                        <div class="container h-100 d-flex align-items-center p-5">
+                            <div class="text-white col-lg-8">
+                                <span class="badge bg-info text-dark mb-2 fw-bold text-uppercase">Componentes PC</span>
+                                <h1 class="display-5 fw-bold">Tarjetas Gráficas y CPUs</h1>
+                                <p class="fs-5 text-white-50">Lleva tu computadora al límite con procesadores Intel Core i9 y GPUs NVIDIA RTX 4090.</p>
+                                <button class="btn btn-info fw-bold px-4 py-2 mt-2 transition-all hover-scale" onclick="document.getElementById('productos-tab').click()">🛍️ Ver Componentes</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-item h-100" style="background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);">
+                        <div class="container h-100 d-flex align-items-center p-5">
+                            <div class="text-white col-lg-8">
+                                <span class="badge bg-danger mb-2 fw-bold text-uppercase">Servicio Técnico</span>
+                                <h1 class="display-5 fw-bold">Armado de PCs a Medida</h1>
+                                <p class="fs-5 text-white-50">Cotiza y arma tu setup de ensueño con asesoramiento técnico personalizado de nuestro staff.</p>
+                                <a href="https://wa.me/59177712345" target="_blank" class="btn btn-success fw-bold px-4 py-2 mt-2 transition-all hover-scale"><i class="fa fa-whatsapp"></i> Hablar con Soporte</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
             </div>
 
-            <!-- Features Row -->
+            <!-- Features Info Grid -->
             <div class="row g-4 mb-4">
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3">
-                        <div class="text-primary mb-3"><i class="fa fa-shield fa-3x"></i></div>
-                        <h5 class="fw-bold">Garantía Real y Soporte</h5>
-                        <p class="text-muted small">Todos nuestros productos e importaciones cuentan con respaldo del fabricante y soporte local.</p>
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3 info-box transition-all">
+                        <div class="text-primary mb-3"><i class="fa fa-shield fa-3x animate__animated animate__pulse animate__infinite"></i></div>
+                        <h5 class="fw-bold">Garantía Real Local</h5>
+                        <p class="text-muted small mb-0">Comprando en Shopping-PC accedes a garantía directa de fábrica gestionada en Bolivia.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3 info-box transition-all">
                         <div class="text-success mb-3"><i class="fa fa-truck fa-3x"></i></div>
-                        <h5 class="fw-bold">Envío a toda Bolivia</h5>
-                        <p class="text-muted small">Hacemos entregas a domicilio en La Paz, Cochabamba, Santa Cruz y envíos nacionales rápidos.</p>
+                        <h5 class="fw-bold">Entregas a toda Bolivia</h5>
+                        <p class="text-muted small mb-0">Envíos rápidos vía terrestre o aérea a capitales y provincias con rastreo seguro de encomiendas.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3">
-                        <div class="text-warning mb-3"><i class="fa fa-credit-card fa-3x"></i></div>
-                        <h5 class="fw-bold">Precios Transparentes</h5>
-                        <p class="text-muted small">Nuestras tarifas están expresadas siempre en Bolivianos (Bs.) incluyendo facturación de ley.</p>
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-3 info-box transition-all">
+                        <div class="text-warning mb-3"><i class="fa fa-handshake-o fa-3x"></i></div>
+                        <h5 class="fw-bold">Precios Exclusivos</h5>
+                        <p class="text-muted small mb-0">Precios competitivos facturados en Bolivianos (Bs.) para empresas y particulares.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Featured Products Block -->
-            <div class="bg-white p-4 rounded shadow-sm">
-                <h4 class="fw-bold text-dark mb-4"><i class="fa fa-star text-warning"></i> Algunos Productos Destacados</h4>
+            <!-- Testimonials Grid -->
+            <div class="card border-0 shadow-sm rounded-3 p-4 mb-4 bg-light">
+                <h4 class="fw-bold text-center text-dark mb-4">💬 Opiniones de Nuestros Clientes</h4>
                 <div class="row g-4">
-                    <!-- Featured Product 1 -->
-                    <div class="col-md-4">
-                        <div class="card border-0 shadow-sm bg-light h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
-                            <div>
-                                <h6 class="fw-bold text-dark mb-1">NVIDIA GeForce RTX 4090</h6>
-                                <p class="text-muted small">Tarjeta Gráfica ASUS ROG Strix de 24GB GDDR6X.</p>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="text-success fw-bold">Bs. 22,000.00</span>
-                                <button class="btn btn-sm btn-primary fw-bold" onclick="addToCart('rtx4090', 'NVIDIA GeForce RTX 4090', 22000.00)"><i class="fa fa-plus"></i> Agregar</button>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Featured Product 2 -->
-                    <div class="col-md-4">
-                        <div class="card border-0 shadow-sm bg-light h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
-                            <div>
-                                <h6 class="fw-bold text-dark mb-1">Intel Core i9-14900K</h6>
-                                <p class="text-muted small">Procesador LGA1700 de 24 núcleos hasta 6.0 GHz.</p>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="text-success fw-bold">Bs. 5,800.00</span>
-                                <button class="btn btn-sm btn-primary fw-bold" onclick="addToCart('i9-14900k', 'Intel Core i9-14900K', 5800.00)"><i class="fa fa-plus"></i> Agregar</button>
+                    <div class="col-md-6">
+                        <div class="bg-white p-3 rounded shadow-sm h-100 d-flex flex-column justify-content-between">
+                            <p class="text-muted italic small mb-3">"Excelente atención. Compré la RTX 4090 para mi estación de renderizado y el envío llegó en menos de 24 horas a Santa Cruz. Totalmente recomendado."</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">RL</div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.85rem;">Ing. Roly Lázaro</h6>
+                                    <small class="text-muted">Desarrollador 3D - Santa Cruz</small>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <!-- Featured Product 3 -->
-                    <div class="col-md-4">
-                        <div class="card border-0 shadow-sm bg-light h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
-                            <div>
-                                <h6 class="fw-bold text-dark mb-1">Asus ROG Zephyrus G14</h6>
-                                <p class="text-muted small">Laptop Gamer Ryzen 9 con gráfica RTX 4070.</p>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="text-success fw-bold">Bs. 18,500.00</span>
-                                <button class="btn btn-sm btn-primary fw-bold" onclick="addToCart('g14', 'Asus ROG Zephyrus G14', 18500.00)"><i class="fa fa-plus"></i> Agregar</button>
+                    <div class="col-md-6">
+                        <div class="bg-white p-3 rounded shadow-sm h-100 d-flex flex-column justify-content-between">
+                            <p class="text-muted italic small mb-3">"Súper profesionales en el asesoramiento. Me guiaron para elegir la laptop Asus ROG Zephyrus que cubría exactamente mis necesidades de arquitectura."</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">AM</div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.85rem;">Arq. Ana Maria</h6>
+                                    <small class="text-muted">Diseñadora de Interiores - La Paz</small>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Newsletter Signup Block -->
+            <div class="card border-0 bg-dark text-white rounded-3 shadow p-4 text-center">
+                <h5 class="fw-bold mb-2">📩 Suscríbete a nuestras ofertas de Hardware</h5>
+                <p class="text-muted small col-lg-8 mx-auto mb-3">Recibe cupones de descuento exclusivos, alertas de nuevo stock físico y promociones semanales en tu correo.</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="email" class="form-control" id="newsletterEmail" placeholder="correo@ejemplo.com">
+                            <button class="btn btn-warning fw-bold" onclick="subscribeNewsletter()">Suscribirme</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <!-- SECTION 2: PRODUCT CATALOG -->
-        <div class="tab-pane fade" id="productos-sec" role="tabpanel" aria-labelledby="productos-tab">
+        <!-- ==================== SECTION 2: PRODUCT CATALOG ==================== -->
+        <div class="tab-pane fade animate__animated animate__fadeIn" id="productos-sec" role="tabpanel">
             <div class="row g-4">
-                <!-- Sidebar - Categories Filter -->
+                <!-- Sidebar Filters -->
                 <div class="col-lg-3">
-                    <div class="card shadow-sm border-0 rounded-3">
+                    <!-- Categories -->
+                    <div class="card shadow-sm border-0 rounded-3 mb-4">
                         <div class="card-header bg-dark text-white fw-bold py-3">
                             <i class="fa fa-filter"></i> Filtrar Categoría
                         </div>
@@ -164,19 +203,24 @@
                             {% endfor %}
                         </div>
                     </div>
+                    <!-- Live Search Bar -->
+                    <div class="card shadow-sm border-0 rounded-3 p-3">
+                        <h6 class="fw-bold mb-2"><i class="fa fa-search"></i> Búsqueda Rápida</h6>
+                        <input type="text" class="form-control" id="productSearch" onkeyup="filterProducts()" placeholder="Buscar producto...">
+                    </div>
                 </div>
 
                 <!-- Products Grid -->
                 <div class="col-lg-9">
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h4 class="fw-bold mb-0 text-dark">🏷️ Catálogo: <span class="text-primary">{{ nombre_cat }}</span></h4>
+                        <h4 class="fw-bold mb-0 text-dark">🏷️ Catálogo: <span class="text-primary" id="catLabel">{{ nombre_cat }}</span></h4>
                         <span class="badge bg-secondary py-2 px-3 fw-semibold">Productos: {{ productos|length }}</span>
                     </div>
 
                     {% if productos %}
-                    <div class="row g-4">
+                    <div class="row g-4" id="productsGrid">
                         {% for p in productos %}
-                        <div class="col-md-6 col-xl-4">
+                        <div class="col-md-6 col-xl-4 product-item-container" data-name="{{ p.nombre|lower }}">
                             <div class="card h-100 border-0 shadow-sm rounded-3 product-card transition-all position-relative">
                                 <!-- Stock Level Badge -->
                                 <div class="position-absolute top-0 start-0 m-3 z-2">
@@ -189,7 +233,7 @@
                                     {% endif %}
                                 </div>
 
-                                <!-- Image / Icon Area -->
+                                <!-- Card Image -->
                                 <div class="card-img-top bg-light py-5 text-center position-relative overflow-hidden" style="border-top-left-radius: .3rem; border-top-right-radius: .3rem;">
                                     <i class="fa fa-laptop fa-5x text-secondary opacity-50 py-2"></i>
                                 </div>
@@ -199,7 +243,7 @@
                                     <div>
                                         <span class="text-uppercase text-muted fw-bold" style="font-size: 0.75rem;">{{ p.categoria.nombre }}</span>
                                         <h5 class="card-title fw-bold text-dark mb-2 mt-1">{{ p.nombre }}</h5>
-                                        <p class="card-text text-muted small text-truncate-2" style="height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                                        <p class="card-text text-muted small text-truncate-2" style="height: 40px; overflow: hidden;">
                                             {{ p.descripcion or 'Sin descripción disponible.' }}
                                         </p>
                                     </div>
@@ -208,7 +252,7 @@
                                             <span class="text-success fw-bold fs-5">Bs. {{ "{:,.2f}".format(p.precio) }}</span>
                                             <small class="text-muted fw-semibold">Stock: {{ p.stock }} uds</small>
                                         </div>
-                                        <button class="btn btn-primary w-100 fw-bold d-flex align-items-center justify-content-center gap-2 py-2" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
+                                        <button class="btn btn-primary w-100 fw-bold d-flex align-items-center justify-content-center gap-2 py-2 transition-all hover-scale" onclick="addToCart('{{ p.id }}', '{{ p.nombre }}', {{ p.precio }})">
                                             <i class="fa fa-shopping-cart"></i> Añadir al Carrito
                                         </button>
                                     </div>
@@ -216,6 +260,11 @@
                             </div>
                         </div>
                         {% endfor %}
+                    </div>
+                    <div id="noProductsFound" class="card border-0 shadow-sm p-5 text-center rounded-3 d-none">
+                        <i class="fa fa-search fa-3x text-muted mb-3"></i>
+                        <h5 class="fw-bold text-muted">No se encontraron productos coincidentes</h5>
+                        <p class="text-muted mb-0">Prueba ajustando los términos de búsqueda.</p>
                     </div>
                     {% else %}
                     <div class="card border-0 shadow-sm p-5 text-center rounded-3">
@@ -228,52 +277,87 @@
             </div>
         </div>
 
-        <!-- SECTION 3: PROMOCIONES (PROMOTIONS) -->
-        <div class="tab-pane fade" id="promociones-sec" role="tabpanel" aria-labelledby="promociones-tab">
+        <!-- ==================== SECTION 3: PROMOCIONES (PROMOTIONS) ==================== -->
+        <div class="tab-pane fade animate__animated animate__fadeIn" id="promociones-sec" role="tabpanel">
             <div class="row g-4">
                 <!-- Promo 1 -->
                 <div class="col-md-6">
-                    <div class="card border-0 shadow-sm bg-light rounded-3 p-4 d-flex flex-row align-items-center gap-4">
+                    <div class="card border-0 shadow-sm bg-light rounded-3 p-4 d-flex flex-row align-items-center gap-4 promo-box transition-all">
                         <div class="text-warning"><i class="fa fa-gift fa-4x"></i></div>
                         <div>
-                            <span class="badge bg-danger text-uppercase fw-bold mb-2">PROMO GAMER</span>
-                            <h5 class="fw-bold mb-1">Combo Gamer ROG Strix</h5>
-                            <p class="text-muted small mb-3">Llevate una Laptop Gamer Zephyrus + Teclado Corsair y obten un 10% de descuento automático en tu carrito virtual.</p>
-                            <button class="btn btn-sm btn-outline-danger fw-bold" onclick="document.getElementById('productos-tab').click()">Ver Productos</button>
+                            <span class="badge bg-danger text-uppercase fw-bold mb-2">10% DESCUENTO</span>
+                            <h5 class="fw-bold mb-1">Cupón: HARDWARE10</h5>
+                            <p class="text-muted small mb-3">Usa el código de cupón <strong>HARDWARE10</strong> en tu carrito de compras y obtén un 10% de descuento en el total de tu orden.</p>
+                            <button class="btn btn-sm btn-danger fw-bold" onclick="copyCoupon('HARDWARE10')">Copiar Código</button>
                         </div>
                     </div>
                 </div>
                 <!-- Promo 2 -->
                 <div class="col-md-6">
-                    <div class="card border-0 shadow-sm bg-light rounded-3 p-4 d-flex flex-row align-items-center gap-4">
+                    <div class="card border-0 shadow-sm bg-light rounded-3 p-4 d-flex flex-row align-items-center gap-4 promo-box transition-all">
                         <div class="text-success"><i class="fa fa-paper-plane fa-4x"></i></div>
                         <div>
-                            <span class="badge bg-success text-uppercase fw-bold mb-2">ENVÍO GRATIS</span>
-                            <h5 class="fw-bold mb-1">Despacho Gratuito a Capitales</h5>
-                            <p class="text-muted small mb-3">Por compras mayores a Bs. 10,000.00 simulamos el costo de tu envío nacional de forma 100% gratuita.</p>
-                            <button class="btn btn-sm btn-outline-success fw-bold" onclick="document.getElementById('productos-tab').click()">Ver Productos</button>
+                            <span class="badge bg-success text-uppercase fw-bold mb-2">5% DESCUENTO</span>
+                            <h5 class="fw-bold mb-1">Cupón: GAMER5</h5>
+                            <p class="text-muted small mb-3">Consigue un 5% de descuento directo aplicando el código de cupón <strong>GAMER5</strong> antes de finalizar tu compra.</p>
+                            <button class="btn btn-sm btn-success fw-bold" onclick="copyCoupon('GAMER5')">Copiar Código</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SECTION 4: SOBRE NOSOTROS (ABOUT US) -->
-        <div class="tab-pane fade" id="nosotros-sec" role="tabpanel" aria-labelledby="nosotros-tab">
+        <!-- ==================== SECTION 4: SOBRE NOSOTROS (ABOUT US) ==================== -->
+        <div class="tab-pane fade animate__animated animate__fadeIn" id="nosotros-sec" role="tabpanel">
+            <!-- Company History Card -->
             <div class="card border-0 shadow-sm rounded-3 p-4 mb-4">
-                <h4 class="fw-bold text-primary mb-3">👥 ¿Quiénes Somos?</h4>
+                <h4 class="fw-bold text-primary mb-3">👥 Sobre Nosotros - Shopping-PC</h4>
                 <p class="text-justify">
-                    <strong>Shopping-PC</strong> es una empresa especializada en la distribución e importación de hardware informático y tecnología de alto rendimiento en Bolivia. Nos enfocamos en proveer procesadores, placas madre, tarjetas gráficas, sistemas de refrigeración y computadoras portátiles para entusiastas de los videojuegos y profesionales que requieren el máximo rendimiento tecnológico en su trabajo diario.
+                    <strong>Shopping-PC</strong> es una empresa especializada en la distribución, importación y asesoramiento técnico de hardware informático y soluciones tecnológicas de vanguardia en Bolivia. Fundada con el propósito de proveer componentes de alto rendimiento para entusiastas de los videojuegos, diseñadores 3D, arquitectos y programadores, garantizamos productos originales de marcas líderes mundiales con garantía real local.
                 </p>
                 <hr>
                 <div class="row g-4 mt-2">
                     <div class="col-md-6">
-                        <h5 class="fw-bold"><i class="fa fa-eye"></i> Nuestra Visión</h5>
-                        <p class="text-muted small text-justify">Consolidarnos como el proveedor líder y de mayor confianza en hardware para PCs de escritorio y laptops en todo el territorio nacional boliviano, ofreciendo garantía real y excelente asesoramiento de venta.</p>
+                        <h5 class="fw-bold text-primary"><i class="fa fa-eye"></i> Nuestra Visión</h5>
+                        <p class="text-muted small text-justify">Liderar el mercado boliviano de e-commerce y tiendas físicas especializadas en hardware gamer y profesional, distinguiéndonos por nuestro soporte de ingeniería, garantía efectiva y precios transparentes expresados en moneda nacional (Bs.).</p>
                     </div>
                     <div class="col-md-6">
-                        <h5 class="fw-bold"><i class="fa fa-bullseye"></i> Nuestra Misión</h5>
-                        <p class="text-muted small text-justify">Facilitar el acceso a componentes tecnológicos de vanguardia mundial con precios justos expresados en moneda nacional (Bs.), apoyando el crecimiento de la comunidad de creadores y desarrolladores en Bolivia.</p>
+                        <h5 class="fw-bold text-success"><i class="fa fa-bullseye"></i> Nuestra Misión</h5>
+                        <p class="text-muted small text-justify">Acelerar la adopción tecnológica en el país facilitando el acceso a componentes de cómputo de alto nivel con facturación de ley y despachos a los 9 departamentos, impulsando el desarrollo informático nacional.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Members Card -->
+            <div class="card border-0 shadow-sm rounded-3 p-4">
+                <h4 class="fw-bold text-dark mb-4 text-center">👥 Nuestro Equipo Directivo</h4>
+                <div class="row g-4 justify-content-center text-center">
+                    <!-- Member 1 -->
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm h-100">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold mx-auto mb-3" style="width: 70px; height: 70px; font-size: 1.5rem;">RL</div>
+                            <h6 class="fw-bold mb-1">Roly Lázaro</h6>
+                            <span class="badge bg-primary mb-2">CTO & Fundador</span>
+                            <p class="text-muted small mb-0">Especialista en Sistemas de Computación de Alto Rendimiento.</p>
+                        </div>
+                    </div>
+                    <!-- Member 2 -->
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm h-100">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold mx-auto mb-3" style="width: 70px; height: 70px; font-size: 1.5rem;">AM</div>
+                            <h6 class="fw-bold mb-1">Ana Maria</h6>
+                            <span class="badge bg-success mb-2">Directora Comercial</span>
+                            <p class="text-muted small mb-0">Coordinadora de Alianzas de Distribución y Ventas Corporativas.</p>
+                        </div>
+                    </div>
+                    <!-- Member 3 -->
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm h-100">
+                            <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold mx-auto mb-3" style="width: 70px; height: 70px; font-size: 1.5rem;">CG</div>
+                            <h6 class="fw-bold mb-1">Carlos Gomez</h6>
+                            <span class="badge bg-warning text-dark mb-2">Soporte Técnico</span>
+                            <p class="text-muted small mb-0">Encargado de Ensamble de Setups y Diagnóstico de Garantías.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -289,17 +373,37 @@
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
-        <!-- Cart Items List Container -->
-        <div class="overflow-y-auto flex-grow-1" id="cartItemsList" style="max-height: 70vh;">
+        <!-- Cart Items List -->
+        <div class="overflow-y-auto flex-grow-1" id="cartItemsList" style="max-height: 55vh;">
             <p class="text-center text-muted my-5">El carrito está vacío.</p>
         </div>
         <!-- Summary and Order Placement -->
         <div class="border-top pt-3 mt-3">
+            <!-- Coupon Code input -->
+            <div class="mb-3">
+                <label class="form-label fw-bold small text-muted">¿Tienes un cupón de descuento?</label>
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control" id="cartCouponCode" placeholder="Ingresar cupón...">
+                    <button class="btn btn-secondary fw-bold" onclick="applyCoupon()">Aplicar</button>
+                </div>
+                <div id="couponMessage" class="small mt-1 fw-bold text-success d-none"></div>
+            </div>
+
+            <!-- Totals breakdown -->
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="small text-muted">Subtotal:</span>
+                <span class="fw-semibold text-dark" id="cartSubtotalVal">Bs. 0.00</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-1 d-none" id="discountRow">
+                <span class="small text-danger">Descuento aplicado:</span>
+                <span class="fw-semibold text-danger" id="cartDiscountVal">-Bs. 0.00</span>
+            </div>
+            <hr class="my-2">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="fs-5 fw-bold text-dark">Subtotal:</span>
+                <span class="fs-5 fw-bold text-dark">Total:</span>
                 <span class="fs-4 fw-bold text-success" id="cartTotalVal">Bs. 0.00</span>
             </div>
-            <button class="btn btn-success w-100 fw-bold py-2 fs-5" id="btnCheckout" onclick="openCheckoutModal()" disabled>
+            <button class="btn btn-success w-100 fw-bold py-2 fs-5 transition-all hover-scale" id="btnCheckout" onclick="openCheckoutModal()" disabled>
                 <i class="fa fa-check"></i> Finalizar Compra
             </button>
         </div>
@@ -329,70 +433,27 @@
                         <input type="text" class="form-control" id="custAddress" placeholder="Calle Murillo #456, La Paz" required>
                     </div>
                     <div class="bg-light p-3 rounded mb-3 border text-center">
-                        <span class="text-muted fw-semibold">Monto Total a Pagar:</span>
+                        <span class="text-muted fw-semibold">Monto Final a Pagar:</span>
                         <h3 class="fw-bold text-success mt-1 mb-0" id="checkoutTotalVal">Bs. 0.00</h3>
                     </div>
-                    <button type="button" class="btn btn-success w-100 fw-bold py-2" onclick="processCheckout()">Confirmar Compra</button>
+                    <button type="button" class="btn btn-success w-100 fw-bold py-2 transition-all hover-scale" onclick="processCheckout()">Confirmar Compra</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
 
-<!-- SUCCESS RECEIPT MODAL -->
-<div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true" style="z-index: 1080;">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title fw-bold" id="receiptModalLabel"><i class="fa fa-file-text-o"></i> Detalle de Factura de Compra</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body p-4">
-                <div class="text-center mb-4">
-                    <div class="text-success fs-1"><i class="fa fa-check-circle"></i></div>
-                    <h5 class="fw-bold text-dark mt-2">¡Simulación de Pedido Completada!</h5>
-                    <span class="text-muted small">Shopping-PC Bolivia</span>
-                </div>
-                <div class="border-top border-bottom py-3 mb-3">
-                    <div class="row">
-                        <div class="col-6 fw-bold">Nro Factura:</div>
-                        <div class="col-6 text-end text-muted" id="receiptInvoiceNum">#INV-0000</div>
-                        <div class="col-6 fw-bold">Cliente:</div>
-                        <div class="col-6 text-end text-muted" id="receiptClientName">Juan Perez</div>
-                        <div class="col-6 fw-bold">Email:</div>
-                        <div class="col-6 text-end text-muted" id="receiptClientEmail">juan@gmail.com</div>
-                    </div>
-                </div>
-                <h6 class="fw-bold">Detalle de Compra:</h6>
-                <div id="receiptItems" class="mb-3"></div>
-                <div class="bg-success text-white p-3 rounded text-center">
-                    <span class="small opacity-75">Monto Total Facturado:</span>
-                    <h3 class="fw-bold mt-1 mb-0" id="receiptTotalVal">Bs. 0.00</h3>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary fw-bold" data-bs-dismiss="modal" onclick="clearCart()">Aceptar</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <script>
-    // LocalStorage Key for Cart Persistence
     const CART_KEY = "shopping_pc_cart";
 
-    // Load Cart from localStorage or init empty
+    // Load Cart
     let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    let appliedDiscountPct = 0; // percentage discount (e.g. 0.1 for 10%)
+    let currentCoupon = "";
 
     document.addEventListener("DOMContentLoaded", function() {
-        // Render Cart Badge and list on startup
+        // Setup initial UI states
         updateCartUI();
-
-        // Check if query parameter has active tab (e.g. category view)
-        const urlParams = new URLSearchParams(window.location.search);
-        if (window.location.pathname.includes('/categoria/') || urlParams.has('cat_id') || window.location.search.includes('categoria')) {
-            document.getElementById('productos-tab').click();
-        }
     });
 
     // Add Product to Cart
@@ -411,38 +472,67 @@
             });
         }
 
-        // Save and Update UI
         saveCart();
         updateCartUI();
 
-        // Display sleek Bootstrap Toast alert
-        showToast(`🛒 ¡"${name}" añadido al carrito!`);
+        // SweetAlert2 notification toast
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'bottom-end',
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer)
+                toast.addEventListener('mouseleave', Swal.resumeTimer)
+            }
+        });
+
+        Toast.fire({
+            icon: 'success',
+            title: `🛒 ¡${name} añadido al carrito!`
+        });
     }
 
-    // Save Cart to localStorage
+    // Save Cart to LocalStorage
     function saveCart() {
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
     }
 
-    // Update Cart numbers and items list
+    // Update Cart UI
     function updateCartUI() {
         const badge = document.getElementById('cartBadgeCount');
         const itemsList = document.getElementById('cartItemsList');
+        const subtotalText = document.getElementById('cartSubtotalVal');
         const totalText = document.getElementById('cartTotalVal');
+        const discountRow = document.getElementById('discountRow');
+        const discountText = document.getElementById('cartDiscountVal');
         const checkoutBtn = document.getElementById('btnCheckout');
 
-        // Total quantity of items in cart
+        // Total qty
         const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
         badge.innerText = totalQty;
 
-        // Calculate total amount in Bolivianos
-        const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        totalText.innerText = `Bs. ${totalAmount.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        // Calculate Subtotal
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        subtotalText.innerText = `Bs. ${subtotal.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
 
-        // Enable or disable Checkout Button
+        // Calculate Discount
+        const discountAmount = subtotal * appliedDiscountPct;
+        const total = subtotal - discountAmount;
+
+        if (discountAmount > 0) {
+            discountRow.classList.remove('d-none');
+            discountText.innerText = `-Bs. ${discountAmount.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        } else {
+            discountRow.classList.add('d-none');
+        }
+
+        // Set final total
+        totalText.innerText = `Bs. ${total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
         checkoutBtn.disabled = cart.length === 0;
 
-        // Render Cart Items
+        // Render Cart list items
         if (cart.length === 0) {
             itemsList.innerHTML = '<p class="text-center text-muted my-5">El carrito está vacío.</p>';
             return;
@@ -452,14 +542,14 @@
         cart.forEach(item => {
             const itemSubtotal = item.price * item.quantity;
             html += `
-                <div class="card border-0 bg-light rounded p-2 mb-2 d-flex flex-row align-items-center justify-content-between shadow-sm">
-                    <div style="width: 60%;">
-                        <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.9rem;">${item.name}</h6>
+                <div class="card border-0 bg-light rounded p-2 mb-2 d-flex flex-row align-items-center justify-content-between shadow-sm animate__animated animate__fadeInUp" style="animation-duration: 0.3s;">
+                    <div style="width: 55%;">
+                        <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.85rem;">${item.name}</h6>
                         <span class="text-success fw-bold small">Bs. ${item.price.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <button class="btn btn-sm btn-outline-secondary py-0 px-2 fw-bold" onclick="changeQuantity('${item.id}', -1)">-</button>
-                        <span class="fw-bold" style="font-size: 0.9rem;">${item.quantity}</span>
+                        <span class="fw-bold" style="font-size: 0.85rem;">${item.quantity}</span>
                         <button class="btn btn-sm btn-outline-secondary py-0 px-2 fw-bold" onclick="changeQuantity('${item.id}', 1)">+</button>
                         <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="removeItem('${item.id}')"><i class="fa fa-trash"></i></button>
                     </div>
@@ -469,7 +559,7 @@
         itemsList.innerHTML = html;
     }
 
-    // Change Item Quantity
+    // Change Qty
     function changeQuantity(id, delta) {
         const item = cart.find(item => item.id === id);
         if (item) {
@@ -482,103 +572,252 @@
         }
     }
 
-    // Remove Item from Cart
+    // Remove Item
     function removeItem(id) {
         cart = cart.filter(item => item.id !== id);
         saveCart();
         updateCartUI();
     }
 
+    // Apply Coupon Code
+    function applyCoupon() {
+        const code = document.getElementById('cartCouponCode').value.trim().toUpperCase();
+        const msgDiv = document.getElementById('couponMessage');
+
+        if (!code) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Campo vacío',
+                text: 'Por favor ingresa un código de cupón.',
+                confirmButtonColor: '#ffc107'
+            });
+            return;
+        }
+
+        if (code === "HARDWARE10") {
+            appliedDiscountPct = 0.10;
+            currentCoupon = "HARDWARE10";
+            msgDiv.innerText = "¡Cupón HARDWARE10 aplicado! (10% de Descuento)";
+            msgDiv.classList.remove('d-none', 'text-danger');
+            msgDiv.classList.add('text-success');
+            Swal.fire({
+                icon: 'success',
+                title: 'Cupón Válido',
+                text: 'Se aplicó un 10% de descuento a tu compra.',
+                confirmButtonColor: '#198754'
+            });
+        } else if (code === "GAMER5") {
+            appliedDiscountPct = 0.05;
+            currentCoupon = "GAMER5";
+            msgDiv.innerText = "¡Cupón GAMER5 aplicado! (5% de Descuento)";
+            msgDiv.classList.remove('d-none', 'text-danger');
+            msgDiv.classList.add('text-success');
+            Swal.fire({
+                icon: 'success',
+                title: 'Cupón Válido',
+                text: 'Se aplicó un 5% de descuento a tu compra.',
+                confirmButtonColor: '#198754'
+            });
+        } else {
+            appliedDiscountPct = 0.0;
+            currentCoupon = "";
+            msgDiv.innerText = "Código de cupón inválido o expirado.";
+            msgDiv.classList.remove('d-none', 'text-success');
+            msgDiv.classList.add('text-danger');
+            Swal.fire({
+                icon: 'error',
+                title: 'Cupón Inválido',
+                text: 'El código ingresado no existe o no está activo.',
+                confirmButtonColor: '#dc3545'
+            });
+        }
+        updateCartUI();
+    }
+
+    // Copy coupon from promos page
+    function copyCoupon(code) {
+        navigator.clipboard.writeText(code);
+        Swal.fire({
+            icon: 'success',
+            title: 'Código Copiado',
+            text: `El cupón ${code} ha sido copiado al portapapeles. ¡Pégalo en tu carrito!`,
+            confirmButtonColor: '#198754'
+        });
+        document.getElementById('cartCouponCode').value = code;
+    }
+
     // Open Checkout Modal
     function openCheckoutModal() {
-        // Hide Offcanvas Cart first
+        // Close Offcanvas Cart
         const offcanvasEl = document.getElementById('cartOffcanvas');
         const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
         offcanvas.hide();
 
-        // Calculate checkout total
-        const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        document.getElementById('checkoutTotalVal').innerText = `Bs. ${totalAmount.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        // Calculate checkout total with discount
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const discountAmount = subtotal * appliedDiscountPct;
+        const total = subtotal - discountAmount;
+        document.getElementById('checkoutTotalVal').innerText = `Bs. ${total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
 
-        // Open Checkout Modal
+        // Show Modal
         setTimeout(() => {
             var myModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
             myModal.show();
         }, 300);
     }
 
-    // Process Checkout and Show Receipt Invoice
+    // Process Checkout with SweetAlert2 Success receipt
     function processCheckout() {
         const nameInput = document.getElementById('custName').value.trim();
         const emailInput = document.getElementById('custEmail').value.trim();
         const addressInput = document.getElementById('custAddress').value.trim();
 
         if (!nameInput || !emailInput || !addressInput) {
-            alert("Por favor rellene todos los campos de cliente.");
+            Swal.fire({
+                icon: 'warning',
+                title: 'Campos incompletos',
+                text: 'Por favor complete todos los datos para procesar la factura.',
+                confirmButtonColor: '#ffc107'
+            });
             return;
         }
 
-        // Hide Checkout Modal
+        // Hide checkout modal
         const checkoutModalEl = document.getElementById('checkoutModal');
         const checkoutModal = bootstrap.Modal.getInstance(checkoutModalEl);
         checkoutModal.hide();
 
-        // Generate Invoice details
+        // Generate Invoice
         const invoiceNum = `INV-BO-${Math.floor(100000 + Math.random() * 900000)}`;
-        document.getElementById('receiptInvoiceNum').innerText = invoiceNum;
-        document.getElementById('receiptClientName').innerText = nameInput;
-        document.getElementById('receiptClientEmail').innerText = emailInput;
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const discountAmount = subtotal * appliedDiscountPct;
+        const total = subtotal - discountAmount;
 
-        // Render Invoice Receipt items
-        let itemsHtml = '';
-        let totalAmount = 0;
+        // Render Invoice receipt items list
+        let receiptItemsHtml = '';
         cart.forEach(item => {
-            const subtotal = item.price * item.quantity;
-            totalAmount += subtotal;
-            itemsHtml += `
-                <div class="d-flex justify-content-between align-items-center mb-1 small text-muted">
+            const itemSubtotal = item.price * item.quantity;
+            receiptItemsHtml += `
+                <div class="d-flex justify-content-between align-items-center mb-1 text-muted" style="font-size: 0.85rem;">
                     <span>${item.quantity}x ${item.name}</span>
-                    <span>Bs. ${subtotal.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
+                    <span>Bs. ${itemSubtotal.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
                 </div>
             `;
         });
-        document.getElementById('receiptItems').innerHTML = itemsHtml;
-        
-        const totalString = `Bs. ${totalAmount.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-        document.getElementById('receiptTotalVal').innerText = totalString;
-        document.getElementById('receiptTotalVal').innerText = totalString;
 
-        // Open Receipt Modal
-        setTimeout(() => {
-            var myModal = new bootstrap.Modal(document.getElementById('receiptModal'));
-            myModal.show();
-        }, 300);
+        // Format total text
+        const totalString = `Bs. ${total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+        // SweetAlert2 Invoice Receipt display
+        Swal.fire({
+            title: '<h3 class="fw-bold text-success"><i class="fa fa-file-text-o"></i> Factura de Venta</h3>',
+            html: `
+                <div class="text-start px-2">
+                    <p class="mb-1 text-center fw-semibold text-muted">Shopping-PC Bolivia</p>
+                    <hr class="my-2">
+                    <div class="row small mb-3">
+                        <div class="col-6"><strong>Factura:</strong></div><div class="col-6 text-end text-muted">${invoiceNum}</div>
+                        <div class="col-6"><strong>Cliente:</strong></div><div class="col-6 text-end text-muted">${nameInput}</div>
+                        <div class="col-6"><strong>Email:</strong></div><div class="col-6 text-end text-muted">${emailInput}</div>
+                        <div class="col-6"><strong>Dirección:</strong></div><div class="col-6 text-end text-muted">${addressInput}</div>
+                    </div>
+                    <hr class="my-2">
+                    <h6 class="fw-bold mb-2">Detalle de Compra:</h6>
+                    ${receiptItemsHtml}
+                    ${discountAmount > 0 ? `
+                    <div class="d-flex justify-content-between align-items-center mt-2 small text-danger fw-semibold">
+                        <span>Descuento aplicado (${currentCoupon}):</span>
+                        <span>-Bs. ${discountAmount.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
+                    </div>` : ''}
+                    <hr class="my-2">
+                    <div class="bg-success text-white p-3 rounded text-center mt-3">
+                        <span class="small opacity-75">Monto Total Facturado:</span>
+                        <h4 class="fw-bold mt-1 mb-0">${totalString}</h4>
+                    </div>
+                </div>
+            `,
+            showCancelButton: false,
+            confirmButtonText: '<i class="fa fa-check"></i> Aceptar Compra',
+            confirmButtonColor: '#198754',
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Clear Cart
+                clearCart();
+            }
+        });
     }
 
-    // Clear Cart and close receipt
     function clearCart() {
         cart = [];
+        appliedDiscountPct = 0.0;
+        currentCoupon = "";
         saveCart();
         updateCartUI();
         document.getElementById('checkoutForm').reset();
+        document.getElementById('couponMessage').classList.add('d-none');
+        document.getElementById('cartCouponCode').value = '';
     }
 
-    // Display Toasts dynamically
-    function showToast(message) {
-        document.getElementById('toastMessage').innerText = message;
-        var toastEl = document.getElementById('cartToast');
-        var toast = new bootstrap.Toast(toastEl, { delay: 3000 });
-        toast.show();
+    // Subscribe to newsletter simulator
+    function subscribeNewsletter() {
+        const email = document.getElementById('newsletterEmail').value.trim();
+        if (!email) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Campo vacío',
+                text: 'Por favor ingresa tu correo electrónico.',
+                confirmButtonColor: '#ffc107'
+            });
+            return;
+        }
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Suscripción Exitosa',
+            text: '¡Gracias por suscribirte! Te hemos enviado tu primer cupón de regalo.',
+            confirmButtonColor: '#198754'
+        });
+        document.getElementById('newsletterEmail').value = '';
+    }
+
+    // Client-side search bar filter
+    function filterProducts() {
+        const query = document.getElementById('productSearch').value.trim().toLowerCase();
+        const items = document.getElementsByClassName('product-item-container');
+        const grid = document.getElementById('productsGrid');
+        const noFoundDiv = document.getElementById('noProductsFound');
+        
+        let foundAny = false;
+
+        for (let i = 0; i < items.length; i++) {
+            const name = items[i].getAttribute('data-name');
+            if (name.includes(query)) {
+                items[i].classList.remove('d-none');
+                items[i].classList.add('animate__animated', 'animate__fadeIn');
+                foundAny = true;
+            } else {
+                items[i].classList.add('d-none');
+                items[i].classList.remove('animate__animated', 'animate__fadeIn');
+            }
+        }
+
+        if (foundAny) {
+            noFoundDiv.classList.add('d-none');
+        } else {
+            noFoundDiv.classList.remove('d-none');
+        }
     }
 </script>
 
 <style>
+    /* Styling adjustments for modern BI & Storefront UI */
     .transition-all {
         transition: all 0.25s ease-in-out;
     }
     .product-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.15) !important;
+        box-shadow: 0 .75rem 2rem rgba(0,0,0,.15) !important;
     }
     .list-group-item.active {
         background-color: #1e3c72;
@@ -590,17 +829,26 @@
     .text-justify {
         text-align: justify;
     }
-    .kpi-card {
-        transition: transform 0.2s ease-in-out;
+    .hover-scale:hover {
+        transform: scale(1.03);
     }
-    .kpi-card:hover {
-        transform: translateY(-4px);
+    .info-box:hover {
+        background-color: #f8f9fa !important;
+        transform: translateY(-3px);
+    }
+    .promo-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.1) !important;
     }
     .text-truncate-2 {
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
+    }
+    /* Apply modern font to storefront element */
+    .storefront-body {
+        font-family: 'Outfit', sans-serif !important;
     }
 </style>
 {% endblock %}
