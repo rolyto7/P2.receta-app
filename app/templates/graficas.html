@@ -83,8 +83,9 @@
                 <div class="col-md-6">
                     <div class="card border-primary bg-light h-100">
                         <div class="card-body">
-                            <h6 class="card-title fw-bold text-primary"><i class="fa fa-info-circle"></i> Descripción y Reporte de Inventario</h6>
-                            <p class="card-text text-justify" style="font-size: 0.98rem; line-height: 1.6;" id="reportStockText"></p>
+                            <h6 class="card-title fw-bold text-primary"><i class="fa fa-info-circle"></i> Interpretación de Datos (Stock)</h6>
+                            <!-- Font size exactly 10pt -->
+                            <p class="card-text text-justify report-text" id="reportStockText"></p>
                         </div>
                     </div>
                 </div>
@@ -129,8 +130,9 @@
                 <div class="col-md-6">
                     <div class="card border-success bg-light h-100">
                         <div class="card-body">
-                            <h6 class="card-title fw-bold text-success"><i class="fa fa-info-circle"></i> Descripción y Reporte de Ingresos</h6>
-                            <p class="card-text text-justify" style="font-size: 0.98rem; line-height: 1.6;" id="reportSalesText"></p>
+                            <h6 class="card-title fw-bold text-success"><i class="fa fa-info-circle"></i> Interpretación de Datos (Ventas)</h6>
+                            <!-- Font size exactly 10pt -->
+                            <p class="card-text text-justify report-text" id="reportSalesText"></p>
                         </div>
                     </div>
                 </div>
@@ -175,8 +177,9 @@
                 <div class="col-md-6">
                     <div class="card border-warning bg-light h-100">
                         <div class="card-body">
-                            <h6 class="card-title fw-bold text-warning"><i class="fa fa-info-circle"></i> Descripción y Reporte de Ventas por Producto</h6>
-                            <p class="card-text text-justify" style="font-size: 0.98rem; line-height: 1.6;" id="reportProductsText"></p>
+                            <h6 class="card-title fw-bold text-warning"><i class="fa fa-info-circle"></i> Interpretación de Datos (Rotación)</h6>
+                            <!-- Font size exactly 10pt -->
+                            <p class="card-text text-justify report-text" id="reportProductsText"></p>
                         </div>
                     </div>
                 </div>
@@ -186,10 +189,14 @@
     </div>
 </div>
 
-<!-- Load Chart.js -->
+<!-- Load Chart.js and DataLabels Plugin -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
 
 <script>
+    // Register ChartDataLabels plugin globally
+    Chart.register(ChartDataLabels);
+
     // Raw Data injected from Python
     const stockLabels = {{ stock_labels|tojson }};
     const stockValues = {{ stock_values|tojson }};
@@ -356,15 +363,30 @@
                         callbacks: {
                             label: function(context) {
                                 const val = context.raw;
-                                const pct = ((val / totalStock) * 100).toFixed(2);
+                                const pct = ((val / totalStock) * 100).toFixed(1);
                                 return ` Cantidad: ${val} uds (${pct}%)`;
                             }
+                        }
+                    },
+                    // Draw percentages directly on top of the bars
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'top',
+                        color: '#212529',
+                        font: {
+                            weight: 'bold',
+                            size: 11
+                        },
+                        formatter: function(value) {
+                            const pct = totalStock > 0 ? ((value / totalStock) * 100).toFixed(1) : 0;
+                            return `${pct}%`;
                         }
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
+                        grace: '15%', // adds top spacing so data labels don't get cut off
                         ticks: { precision: 0 }
                     }
                 }
@@ -397,9 +419,21 @@
                         callbacks: {
                             label: function(context) {
                                 const val = context.raw;
-                                const pct = ((val / totalSales) * 100).toFixed(2);
+                                const pct = ((val / totalSales) * 100).toFixed(1);
                                 return ` Ventas: $${val.toFixed(2)} (${pct}%)`;
                             }
+                        }
+                    },
+                    // Draw percentages inside the slices
+                    datalabels: {
+                        color: '#ffffff',
+                        font: {
+                            weight: 'bold',
+                            size: 11
+                        },
+                        formatter: function(value) {
+                            const pct = totalSales > 0 ? ((value / totalSales) * 100).toFixed(1) : 0;
+                            return `${pct}%`;
                         }
                     }
                 }
@@ -422,7 +456,7 @@
                 }]
             },
             options: {
-                indexAxis: 'y',
+                indexAxis: 'y', // makes it horizontal
                 responsive: true,
                 plugins: {
                     legend: { display: false },
@@ -430,15 +464,30 @@
                         callbacks: {
                             label: function(context) {
                                 const val = context.raw;
-                                const pct = ((val / totalProducts) * 100).toFixed(2);
+                                const pct = ((val / totalProducts) * 100).toFixed(1);
                                 return ` Ventas: ${val} uds (${pct}%)`;
                             }
+                        }
+                    },
+                    // Draw percentages to the right of horizontal bars
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'right',
+                        color: '#212529',
+                        font: {
+                            weight: 'bold',
+                            size: 11
+                        },
+                        formatter: function(value) {
+                            const pct = totalProducts > 0 ? ((value / totalProducts) * 100).toFixed(1) : 0;
+                            return `${pct}%`;
                         }
                     }
                 },
                 scales: {
                     x: {
                         beginAtZero: true,
+                        grace: '15%', // adds right spacing so data labels don't get cut off
                         ticks: { precision: 0 }
                     }
                 }
@@ -475,6 +524,11 @@
     }
     .text-justify {
         text-align: justify;
+    }
+    /* Style the report text to font size exactly 10pt as requested */
+    .report-text {
+        font-size: 10pt !important;
+        color: #333333;
     }
 </style>
 {% endblock %}
