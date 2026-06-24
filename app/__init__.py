@@ -49,12 +49,14 @@ def setup_roles_and_users(appbuilder):
                 
     # Grant menu access permissions
     supervisor_menus = [
-        "Catálogo", "Productos", "Compras", "Proveedores", "Ventas", "Pedidos", "Reportes", "Gráficas", "Panel de Estadísticas",
-        "Productos por Categoría", "Ventas por Cliente", "Pedidos por Estado"
+        "Catálogo", "Productos", "Compras", "Proveedores", "Ventas", "Pedidos", "Reportes", "Panel de Estadísticas",
+        "Productos por Categoría", "Ventas por Cliente", "Pedidos por Estado",
+        "Gráfica: Stock por Categoría", "Gráfica: Ventas por Cliente", "Gráfica: Productos más Vendidos"
     ]
     usuario_menus = [
-        "Catálogo", "Productos", "Ventas", "Pedidos", "Reportes", "Gráficas", "Panel de Estadísticas",
-        "Productos por Categoría", "Ventas por Cliente", "Pedidos por Estado"
+        "Catálogo", "Productos", "Ventas", "Pedidos", "Reportes", "Panel de Estadísticas",
+        "Productos por Categoría", "Ventas por Cliente", "Pedidos por Estado",
+        "Gráfica: Stock por Categoría", "Gráfica: Ventas por Cliente", "Gráfica: Productos más Vendidos"
     ]
     
     for pv in pvs:
@@ -216,8 +218,11 @@ def create_app() -> Flask:
         appbuilder.add_link("Ventas por Cliente", href="/reportes/ventas", category="Reportes", icon="fa-user-circle-o")
         appbuilder.add_link("Pedidos por Estado", href="/reportes/pedidos", category="Reportes", icon="fa-check-square-o")
 
-        # Register custom charts view
-        appbuilder.add_view(GraficasView, "Panel de Estadísticas", icon="fa-bar-chart", category="Gráficas")
+        # Register custom charts view under Reportes
+        appbuilder.add_view(GraficasView, "Panel de Estadísticas", icon="fa-bar-chart", category="Reportes")
+        appbuilder.add_link("Gráfica: Stock por Categoría", href="/graficas/?chart=stock", category="Reportes", icon="fa-laptop")
+        appbuilder.add_link("Gráfica: Ventas por Cliente", href="/graficas/?chart=sales", category="Reportes", icon="fa-money")
+        appbuilder.add_link("Gráfica: Productos más Vendidos", href="/graficas/?chart=products", category="Reportes", icon="fa-fire")
 
         # Seed roles, permissions, users
         setup_roles_and_users(appbuilder)

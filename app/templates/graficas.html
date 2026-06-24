@@ -6,8 +6,8 @@
     <div class="row mb-4">
         <div class="col-12">
             <div class="card bg-dark text-white p-4 shadow-sm border-0">
-                <h1 class="display-6 fw-bold mb-1">📊 Panel de Inteligencia de Negocios (BI)</h1>
-                <p class="text-muted mb-0">Seleccione un indicador a continuación para visualizar las gráficas interactivas, porcentajes y sus respectivos análisis de negocio.</p>
+                <h1 class="display-6 fw-bold mb-1">📊 Panel de Estadísticas</h1>
+                <p class="text-muted mb-0">Seleccione un indicador para cargar la gráfica interactiva y su correspondiente análisis ejecutivo en la parte inferior.</p>
             </div>
         </div>
     </div>
@@ -44,19 +44,24 @@
 
     <!-- Chart Container Panel -->
     <div id="chartPanel" class="card shadow-sm border-0 p-4">
+        
         <!-- 1. STOCK CHART PANEL -->
         <div id="panelStock" class="chart-panel-item">
-            <div class="row g-4">
-                <div class="col-lg-7">
-                    <h4 class="fw-bold text-primary mb-3">📦 Análisis del Stock Físico por Categoría</h4>
-                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 350px;">
-                        <canvas id="stockChart" style="max-height: 320px; width: 100%;"></canvas>
+            <h4 class="fw-bold text-primary mb-3">📦 Stock Físico de Productos por Categoría</h4>
+            <!-- Chart in Upper Position -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 380px;">
+                        <canvas id="stockChart" style="max-height: 350px; width: 100%;"></canvas>
                     </div>
                 </div>
-                <div class="col-lg-5">
-                    <h5 class="fw-bold mb-3">📋 Tabla de Porcentajes y Totales</h5>
+            </div>
+            <!-- Details & Report in Lower Position -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">📋 Desglose de Porcentajes y Totales</h5>
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover align-middle">
+                        <table class="table table-bordered table-hover align-middle mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>Categoría</th>
@@ -74,10 +79,12 @@
                             </tfoot>
                         </table>
                     </div>
-                    <div class="card border-primary bg-light mt-4">
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-primary bg-light h-100">
                         <div class="card-body">
-                            <h6 class="card-title fw-bold text-primary"><i class="fa fa-info-circle"></i> Informe de Negocio (Stock)</h6>
-                            <p class="card-text text-justify" style="font-size: 0.95rem; line-height: 1.5;" id="reportStockText"></p>
+                            <h6 class="card-title fw-bold text-primary"><i class="fa fa-info-circle"></i> Descripción y Reporte de Inventario</h6>
+                            <p class="card-text text-justify" style="font-size: 0.98rem; line-height: 1.6;" id="reportStockText"></p>
                         </div>
                     </div>
                 </div>
@@ -86,17 +93,21 @@
 
         <!-- 2. SALES CHART PANEL -->
         <div id="panelSales" class="chart-panel-item d-none">
-            <div class="row g-4">
-                <div class="col-lg-7">
-                    <h4 class="fw-bold text-success mb-3">💰 Distribución de Ventas Totales por Cliente</h4>
-                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 350px;">
-                        <canvas id="salesChart" style="max-height: 320px; width: 100%;"></canvas>
+            <h4 class="fw-bold text-success mb-3">💰 Distribución de Ventas Totales por Cliente</h4>
+            <!-- Chart in Upper Position -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 380px;">
+                        <canvas id="salesChart" style="max-height: 350px; width: 100%;"></canvas>
                     </div>
                 </div>
-                <div class="col-lg-5">
-                    <h5 class="fw-bold mb-3">📋 Tabla de Porcentajes y Totales</h5>
+            </div>
+            <!-- Details & Report in Lower Position -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">📋 Desglose de Porcentajes y Totales</h5>
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover align-middle">
+                        <table class="table table-bordered table-hover align-middle mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>Cliente</th>
@@ -114,10 +125,12 @@
                             </tfoot>
                         </table>
                     </div>
-                    <div class="card border-success bg-light mt-4">
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-success bg-light h-100">
                         <div class="card-body">
-                            <h6 class="card-title fw-bold text-success"><i class="fa fa-info-circle"></i> Informe de Negocio (Ventas)</h6>
-                            <p class="card-text text-justify" style="font-size: 0.95rem; line-height: 1.5;" id="reportSalesText"></p>
+                            <h6 class="card-title fw-bold text-success"><i class="fa fa-info-circle"></i> Descripción y Reporte de Ingresos</h6>
+                            <p class="card-text text-justify" style="font-size: 0.98rem; line-height: 1.6;" id="reportSalesText"></p>
                         </div>
                     </div>
                 </div>
@@ -126,21 +139,25 @@
 
         <!-- 3. TOP PRODUCTS CHART PANEL -->
         <div id="panelProducts" class="chart-panel-item d-none">
-            <div class="row g-4">
-                <div class="col-lg-7">
-                    <h4 class="fw-bold text-warning mb-3">🔥 Rotación: Top Productos más Vendidos</h4>
-                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 350px;">
-                        <canvas id="productsChart" style="max-height: 320px; width: 100%;"></canvas>
+            <h4 class="fw-bold text-warning mb-3">🔥 Rotación de los Top 5 Productos más Vendidos</h4>
+            <!-- Chart in Upper Position -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 380px;">
+                        <canvas id="productsChart" style="max-height: 350px; width: 100%;"></canvas>
                     </div>
                 </div>
-                <div class="col-lg-5">
-                    <h5 class="fw-bold mb-3">📋 Tabla de Porcentajes y Totales</h5>
+            </div>
+            <!-- Details & Report in Lower Position -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">📋 Desglose de Porcentajes y Totales</h5>
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover align-middle">
+                        <table class="table table-bordered table-hover align-middle mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>Producto</th>
-                                    <th class="text-center">Unidades</th>
+                                    <th class="text-center">Unidades Vendidas</th>
                                     <th class="text-center">Porcentaje (%)</th>
                                 </tr>
                             </thead>
@@ -154,15 +171,18 @@
                             </tfoot>
                         </table>
                     </div>
-                    <div class="card border-warning bg-light mt-4">
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-warning bg-light h-100">
                         <div class="card-body">
-                            <h6 class="card-title fw-bold text-warning"><i class="fa fa-info-circle"></i> Informe de Negocio (Rotación)</h6>
-                            <p class="card-text text-justify" style="font-size: 0.95rem; line-height: 1.5;" id="reportProductsText"></p>
+                            <h6 class="card-title fw-bold text-warning"><i class="fa fa-info-circle"></i> Descripción y Reporte de Ventas por Producto</h6>
+                            <p class="card-text text-justify" style="font-size: 0.98rem; line-height: 1.6;" id="reportProductsText"></p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
     </div>
 </div>
 
@@ -195,37 +215,44 @@
         initStockChart();
         initSalesChart();
         initProductsChart();
+
+        // Check URL query parameters to load the correct chart panel on start
+        const urlParams = new URLSearchParams(window.location.search);
+        const chartParam = urlParams.get('chart');
+        if (chartParam === 'stock' || chartParam === 'sales' || chartParam === 'products') {
+            switchChart(chartParam);
+        } else {
+            switchChart('stock'); // default fallback
+        }
     });
 
-    // 1. Switch Chart Logic with Micro-animation
+    // Switch Chart Panel dynamically
     function switchChart(type) {
-        // Toggle Active Button
+        // Toggle Active Button classes
         document.getElementById('btnStock').classList.toggle('active', type === 'stock');
         document.getElementById('btnSales').classList.toggle('active', type === 'sales');
         document.getElementById('btnProducts').classList.toggle('active', type === 'products');
 
-        // Show Spinner
         const chartPanel = document.getElementById('chartPanel');
         const chartSpinner = document.getElementById('chartSpinner');
         
+        // Hide panel & show spinner for smooth animation effect
         chartPanel.classList.add('d-none');
         chartSpinner.classList.remove('d-none');
 
-        // Simulate short delay for premium UX transition
         setTimeout(() => {
             chartSpinner.classList.add('d-none');
             chartPanel.classList.remove('d-none');
 
-            // Hide/Show correct panels
+            // Toggle panel displays
             document.getElementById('panelStock').classList.toggle('d-none', type !== 'stock');
             document.getElementById('panelSales').classList.toggle('d-none', type !== 'sales');
             document.getElementById('panelProducts').classList.toggle('d-none', type !== 'products');
-        }, 300);
+        }, 200);
     }
 
-    // 2. Data Rendering functions
+    // Render tables and descriptions
     function renderStockData() {
-        // Table
         document.getElementById('totalStockVal').innerText = totalStock;
         const tbody = document.getElementById('tableStockBody');
         tbody.innerHTML = '';
@@ -241,13 +268,16 @@
             `;
         });
 
-        // Business Report
-        let report = `El análisis de stock físico revela que la categoría con mayor stock es <strong>${stockLabels[stockValues.indexOf(Math.max(...stockValues))]}</strong>, representando el <strong>${((Math.max(...stockValues) / totalStock) * 100).toFixed(2)}%</strong> del inventario de la tienda. Por otro lado, la menor cantidad se concentra en <strong>${stockLabels[stockValues.indexOf(Math.min(...stockValues))]}</strong> con <strong>${((Math.min(...stockValues) / totalStock) * 100).toFixed(2)}%</strong>. Esto sugiere un esquema de stock optimizado enfocado en mantener baja rotación y alta rentabilidad en componentes costosos y alta disponibilidad de periféricos.`;
+        // Professional description in the lower block
+        let maxVal = Math.max(...stockValues);
+        let minVal = Math.min(...stockValues);
+        let maxCat = stockLabels[stockValues.indexOf(maxVal)];
+        let minCat = stockLabels[stockValues.indexOf(minVal)];
+        let report = `El análisis estratégico de inventario muestra que la categoría principal con mayor concentración de stock físico es <strong>${maxCat}</strong> con un <strong>${((maxVal / totalStock) * 100).toFixed(2)}%</strong> del volumen total. Esto responde a la política de disponibilidad y reposición continua de artículos. En contraste, la menor cantidad de unidades en existencias corresponde a <strong>${minCat}</strong> con un <strong>${((minVal / totalStock) * 100).toFixed(2)}%</strong>, lo que permite mantener un costo de almacenaje óptimo y mitigar el riesgo de devaluación tecnológica en componentes de alta gama.`;
         document.getElementById('reportStockText').innerHTML = report;
     }
 
     function renderSalesData() {
-        // Table
         document.getElementById('totalSalesVal').innerText = `$${totalSales.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
         const tbody = document.getElementById('tableSalesBody');
         tbody.innerHTML = '';
@@ -263,13 +293,14 @@
             `;
         });
 
-        // Business Report
-        let report = `El total acumulado de ventas alcanza los <strong>$${totalSales.toLocaleString('en-US', {minimumFractionDigits: 2})}</strong>. El principal comprador es <strong>${salesLabels[salesValues.indexOf(Math.max(...salesValues))]}</strong>, responsable de un <strong>${((Math.max(...salesValues) / totalSales) * 100).toFixed(2)}%</strong> de la facturación total. La distribución muestra una contribución equilibrada entre los clientes, lo que asegura ingresos estables sin depender de un único nicho de mercado.`;
+        // Professional description in the lower block
+        let maxVal = Math.max(...salesValues);
+        let maxClient = salesLabels[salesValues.indexOf(maxVal)];
+        let report = `Los ingresos consolidados por ventas brutas ascienden a un total de <strong>$${totalSales.toLocaleString('en-US', {minimumFractionDigits: 2})}</strong>. El cliente corporativo <strong>${maxClient}</strong> es el mayor contribuyente de facturación, representando el <strong>${((maxVal / totalSales) * 100).toFixed(2)}%</strong> del volumen total. Este patrón de compra refleja una sana distribución de las ventas de hardware en la cartera de clientes, eliminando riesgos de concentración de ingresos y garantizando estabilidad financiera a mediano plazo.`;
         document.getElementById('reportSalesText').innerHTML = report;
     }
 
     function renderProductsData() {
-        // Table
         document.getElementById('totalProductsVal').innerText = totalProducts;
         const tbody = document.getElementById('tableProductsBody');
         tbody.innerHTML = '';
@@ -285,12 +316,14 @@
             `;
         });
 
-        // Business Report
-        let report = `El volumen histórico analizado para los top productos registra <strong>${totalProducts} unidades vendidas</strong>. El hardware más demandado de la tienda es <strong>${productsLabels[productsValues.indexOf(Math.max(...productsValues))]}</strong> con un total de <strong>${Math.max(...productsValues)} unidades</strong>. Se aconseja incrementar los niveles de reaprovisionamiento de este artículo para asegurar la continuidad comercial y evitar pérdidas de ventas por falta de disponibilidad.`;
+        // Professional description in the lower block
+        let maxVal = Math.max(...productsValues);
+        let maxProd = productsLabels[productsValues.indexOf(maxVal)];
+        let report = `La auditoría de rotación de hardware registra <strong>${totalProducts} unidades totales vendidas</strong> en el período analizado. El producto estrella con mayor demanda es el <strong>${maxProd}</strong>, liderando el volumen comercial con <strong>${maxVal} unidades despachadas</strong> (un <strong>${((maxVal / totalProducts) * 100).toFixed(2)}%</strong> de participación). Se recomienda programar pedidos de compra anticipados a los proveedores de este producto para mitigar roturas de stock en el canal de ventas.`;
         document.getElementById('reportProductsText').innerHTML = report;
     }
 
-    // 3. Chart Initialization functions
+    // Chart.js init scripts
     function initStockChart() {
         const ctx = document.getElementById('stockChart').getContext('2d');
         new Chart(ctx, {
@@ -298,7 +331,7 @@
             data: {
                 labels: stockLabels,
                 datasets: [{
-                    label: 'Stock Físico (Uds)',
+                    label: 'Unidades Disponibles',
                     data: stockValues,
                     backgroundColor: [
                         'rgba(54, 162, 235, 0.75)',
@@ -389,7 +422,7 @@
                 }]
             },
             options: {
-                indexAxis: 'y', // Horizontal
+                indexAxis: 'y',
                 responsive: true,
                 plugins: {
                     legend: { display: false },
@@ -415,7 +448,6 @@
 </script>
 
 <style>
-    /* Premium hover effects and button styles */
     .transition-all {
         transition: all 0.25s ease-in-out;
     }
@@ -435,7 +467,7 @@
         transform: translateY(-3px);
     }
     .chart-panel-item {
-        animation: fadeIn 0.4s ease-in-out;
+        animation: fadeIn 0.3s ease-in-out;
     }
     @keyframes fadeIn {
         from { opacity: 0; transform: translateY(10px); }
