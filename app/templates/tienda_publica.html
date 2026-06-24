@@ -1112,7 +1112,7 @@
         }, 300);
     }
 
-    // Checkout with SweetAlert2 Receipt Display
+    // Checkout with real database registration via AJAX
     function processCheckout() {
         const nameInput = document.getElementById('custName').value.trim();
         const emailInput = document.getElementById('custEmail').value.trim();
@@ -1128,63 +1128,104 @@
             return;
         }
 
-        const checkoutModalEl = document.getElementById('checkoutModal');
-        const checkoutModal = bootstrap.Modal.getInstance(checkoutModalEl);
-        checkoutModal.hide();
-
-        const invoiceNum = `INV-BO-${Math.floor(100000 + Math.random() * 900000)}`;
-        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        const discountAmount = subtotal * appliedDiscountPct;
-        const total = subtotal - discountAmount;
-
-        let receiptItemsHtml = '';
-        cart.forEach(item => {
-            const itemSubtotal = item.price * item.quantity;
-            receiptItemsHtml += `
-                <div class="d-flex justify-content-between align-items-center mb-1 text-muted" style="font-size: 0.85rem;">
-                    <span>${item.quantity}x ${item.name}</span>
-                    <span>Bs. ${itemSubtotal.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
-                </div>
-            `;
+        // Show Loading Swal
+        Swal.fire({
+            title: 'Procesando compra...',
+            html: 'Registrando factura en base de datos y validando stock.',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading()
+            }
         });
 
-        const totalString = `Bs. ${total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        const payload = {
+            nombre: nameInput,
+            email: emailInput,
+            direccion: addressInput,
+            items: cart.map(item => ({ id: item.id, quantity: item.quantity })),
+            discount_pct: appliedDiscountPct,
+            coupon: currentCoupon
+        };
 
-        Swal.fire({
-            title: '<h3 class="fw-bold text-success"><i class="fa fa-file-text-o"></i> Factura de Venta</h3>',
-            html: `
-                <div class="text-start px-2">
-                    <p class="mb-1 text-center fw-semibold text-muted">Shopping-PC Bolivia</p>
-                    <hr class="my-2">
-                    <div class="row small mb-3">
-                        <div class="col-6"><strong>Factura:</strong></div><div class="col-6 text-end text-muted">${invoiceNum}</div>
-                        <div class="col-6"><strong>Cliente:</strong></div><div class="col-6 text-end text-muted">${nameInput}</div>
-                        <div class="col-6"><strong>Email:</strong></div><div class="col-6 text-end text-muted">${emailInput}</div>
-                        <div class="col-6"><strong>Dirección:</strong></div><div class="col-6 text-end text-muted">${addressInput}</div>
-                    </div>
-                    <hr class="my-2">
-                    <h6 class="fw-bold mb-2">Detalle de Compra:</h6>
-                    ${receiptItemsHtml}
-                    ${discountAmount > 0 ? `
-                    <div class="d-flex justify-content-between align-items-center mt-2 small text-danger fw-semibold">
-                        <span>Descuento aplicado (${currentCoupon}):</span>
-                        <span>-Bs. ${discountAmount.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
-                    </div>` : ''}
-                    <hr class="my-2">
-                    <div class="bg-success text-white p-3 rounded text-center mt-3">
-                        <span class="small opacity-75">Monto Total Facturado:</span>
-                        <h4 class="fw-bold mt-1 mb-0">${totalString}</h4>
-                    </div>
-                </div>
-            `,
-            showCancelButton: false,
-            confirmButtonText: '<i class="fa fa-check"></i> Aceptar Compra',
-            confirmButtonColor: '#198754',
-            allowOutsideClick: false
-        }).then((result) => {
-            if (result.isConfirmed) {
-                clearCart();
+        fetch("/tienda/checkout", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(response => response.json().then(data => ({ status: response.status, body: data })))
+        .then(res => {
+            if (res.status !== 200 || !res.body.success) {
+                throw new Error(res.body.message || "Error al procesar el pedido.");
             }
+            
+            const data = res.body;
+
+            // Hide checkout modal
+            const checkoutModalEl = document.getElementById('checkoutModal');
+            const checkoutModal = bootstrap.Modal.getInstance(checkoutModalEl);
+            checkoutModal.hide();
+
+            let receiptItemsHtml = '';
+            cart.forEach(item => {
+                const itemSubtotal = item.price * item.quantity;
+                receiptItemsHtml += `
+                    <div class="d-flex justify-content-between align-items-center mb-1 text-muted" style="font-size: 0.85rem;">
+                        <span>${item.quantity}x ${item.name}</span>
+                        <span>Bs. ${itemSubtotal.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
+                    </div>
+                `;
+            });
+
+            const totalString = `Bs. ${data.total.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+            Swal.fire({
+                title: '<h3 class="fw-bold text-success"><i class="fa fa-file-text-o"></i> Factura de Venta</h3>',
+                html: `
+                    <div class="text-start px-2">
+                        <p class="mb-1 text-center fw-semibold text-muted">Shopping-PC Bolivia</p>
+                        <hr class="my-2">
+                        <div class="row small mb-3">
+                            <div class="col-6"><strong>Factura:</strong></div><div class="col-6 text-end text-muted">${data.invoice_num}</div>
+                            <div class="col-6"><strong>Cliente:</strong></div><div class="col-6 text-end text-muted">${data.cliente}</div>
+                            <div class="col-6"><strong>Email:</strong></div><div class="col-6 text-end text-muted">${data.email}</div>
+                            <div class="col-6"><strong>Dirección:</strong></div><div class="col-6 text-end text-muted">${data.direccion}</div>
+                            <div class="col-6"><strong>Fecha:</strong></div><div class="col-6 text-end text-muted">${data.fecha}</div>
+                        </div>
+                        <hr class="my-2">
+                        <h6 class="fw-bold mb-2">Detalle de Compra:</h6>
+                        ${receiptItemsHtml}
+                        ${data.descuento > 0 ? `
+                        <div class="d-flex justify-content-between align-items-center mt-2 small text-danger fw-semibold">
+                            <span>Descuento aplicado (${currentCoupon}):</span>
+                            <span>-Bs. ${data.descuento.toLocaleString('es-BO', {minimumFractionDigits: 2})}</span>
+                        </div>` : ''}
+                        <hr class="my-2">
+                        <div class="bg-success text-white p-3 rounded text-center mt-3">
+                            <span class="small opacity-75">Monto Total Facturado (Base de Datos):</span>
+                            <h4 class="fw-bold mt-1 mb-0">${totalString}</h4>
+                        </div>
+                    </div>
+                `,
+                showCancelButton: false,
+                confirmButtonText: '<i class="fa fa-check"></i> Aceptar Compra',
+                confirmButtonColor: '#198754',
+                allowOutsideClick: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    clearCart();
+                }
+            });
+        })
+        .catch(err => {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error al procesar compra',
+                text: err.message,
+                confirmButtonColor: '#df0000'
+            });
         });
     }
 
