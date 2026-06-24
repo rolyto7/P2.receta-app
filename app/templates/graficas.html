@@ -1,0 +1,176 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-dark text-white p-4 shadow-sm border-0">
+                <h1 class="display-6 fw-bold mb-1">📊 Panel de Estadísticas y Gráficas</h1>
+                <p class="text-muted mb-0">Visualizaciones en tiempo real del stock, ventas y rendimiento de productos en Shopping-PC.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="row g-4 mb-4">
+        <!-- Chart 1: Stock by Category (Bar Chart) -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📦 Stock de Productos por Categoría (Integrante 1)</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-center align-items-center" style="min-height: 350px;">
+                    <canvas id="stockChart" style="max-height: 300px; width: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 2: Total Spent by Client (Pie Chart) -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">💰 Ventas Totales por Cliente (Integrante 2)</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-center align-items-center" style="min-height: 350px;">
+                    <canvas id="salesChart" style="max-height: 300px; width: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="row g-4">
+        <!-- Chart 3: Top Products Sold (Horizontal Bar Chart) -->
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">🔥 Top 5 Productos Más Vendidos - Cantidad (Integrante 3)</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-center align-items-center" style="min-height: 350px;">
+                    <canvas id="productsChart" style="max-height: 300px; width: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Chart 1: Stock by Category
+        const stockCtx = document.getElementById('stockChart').getContext('2d');
+        const stockLabels = {{ stock_labels|tojson }};
+        const stockValues = {{ stock_values|tojson }};
+
+        new Chart(stockCtx, {
+            type: 'bar',
+            data: {
+                labels: stockLabels,
+                datasets: [{
+                    label: 'Unidades Disponibles',
+                    data: stockValues,
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.75)',
+                        'rgba(75, 192, 192, 0.75)',
+                        'rgba(153, 102, 255, 0.75)',
+                        'rgba(255, 159, 64, 0.75)',
+                        'rgba(255, 99, 132, 0.75)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1.5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Total Spent by Client
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        const salesLabels = {{ sales_labels|tojson }};
+        const salesValues = {{ sales_values|tojson }};
+
+        new Chart(salesCtx, {
+            type: 'pie',
+            data: {
+                labels: salesLabels,
+                datasets: [{
+                    data: salesValues,
+                    backgroundColor: [
+                        'rgba(46, 204, 113, 0.85)',
+                        'rgba(155, 89, 182, 0.85)',
+                        'rgba(52, 152, 219, 0.85)',
+                        'rgba(241, 196, 15, 0.85)',
+                        'rgba(230, 126, 34, 0.85)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.label}: $${context.raw.toFixed(2)}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Top Products Sold (Horizontal Bar Chart)
+        const productsCtx = document.getElementById('productsChart').getContext('2d');
+        const productsLabels = {{ products_labels|tojson }};
+        const productsValues = {{ products_values|tojson }};
+
+        new Chart(productsCtx, {
+            type: 'index' in Chart.defaults ? 'bar' : 'bar', // We will set indexAxis: 'y' for horizontal bar
+            data: {
+                labels: productsLabels,
+                datasets: [{
+                    label: 'Unidades Vendidas',
+                    data: productsValues,
+                    backgroundColor: 'rgba(243, 156, 18, 0.75)',
+                    borderColor: 'rgba(230, 126, 34, 1)',
+                    borderWidth: 1.5
+                }]
+            },
+            options: {
+                indexAxis: 'y', // This makes the bar chart horizontal
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

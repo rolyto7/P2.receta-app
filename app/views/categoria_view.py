@@ -4,6 +4,7 @@ from app.models.categoria import Categoria
 
 class CategoriaView(ModelView):
     datamodel = SQLAInterface(Categoria)
-    list_columns = ['nombre']
-    add_columns = ['nombre']
-    edit_columns = ['nombre']
+    list_columns = ['nombre', 'descripcion']
+    add_columns = ['nombre', 'descripcion']
+    edit_columns = ['nombre', 'descripcion']
+    show_columns = ['id', 'nombre', 'descripcion']
