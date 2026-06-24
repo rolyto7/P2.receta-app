@@ -6,85 +6,311 @@
     <div class="row mb-4">
         <div class="col-12">
             <div class="card bg-dark text-white p-4 shadow-sm border-0">
-                <h1 class="display-6 fw-bold mb-1">📊 Panel de Estadísticas y Gráficas</h1>
-                <p class="text-muted mb-0">Visualizaciones en tiempo real del stock, ventas y rendimiento de productos en Shopping-PC.</p>
+                <h1 class="display-6 fw-bold mb-1">📊 Panel de Inteligencia de Negocios (BI)</h1>
+                <p class="text-muted mb-0">Seleccione un indicador a continuación para visualizar las gráficas interactivas, porcentajes y sus respectivos análisis de negocio.</p>
             </div>
         </div>
     </div>
 
-    <!-- Charts Row 1 -->
-    <div class="row g-4 mb-4">
-        <!-- Chart 1: Stock by Category (Bar Chart) -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0">📦 Stock de Productos por Categoría (Integrante 1)</h5>
-                </div>
-                <div class="card-body d-flex flex-column justify-content-center align-items-center" style="min-height: 350px;">
-                    <canvas id="stockChart" style="max-height: 300px; width: 100%;"></canvas>
-                </div>
-            </div>
+    <!-- Chart Selection Buttons -->
+    <div class="row g-3 mb-4 justify-content-center">
+        <div class="col-md-4">
+            <button class="btn btn-outline-primary w-100 p-3 shadow-sm fw-bold active d-flex flex-column align-items-center justify-content-center gap-2 transition-all" id="btnStock" onclick="switchChart('stock')">
+                <i class="fa fa-laptop fa-2x"></i>
+                <span>📦 Stock por Categoría</span>
+            </button>
         </div>
-
-        <!-- Chart 2: Total Spent by Client (Pie Chart) -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-success text-white">
-                    <h5 class="mb-0">💰 Ventas Totales por Cliente (Integrante 2)</h5>
-                </div>
-                <div class="card-body d-flex flex-column justify-content-center align-items-center" style="min-height: 350px;">
-                    <canvas id="salesChart" style="max-height: 300px; width: 100%;"></canvas>
-                </div>
-            </div>
+        <div class="col-md-4">
+            <button class="btn btn-outline-success w-100 p-3 shadow-sm fw-bold d-flex flex-column align-items-center justify-content-center gap-2 transition-all" id="btnSales" onclick="switchChart('sales')">
+                <i class="fa fa-money fa-2x"></i>
+                <span>💰 Ventas Totales por Cliente</span>
+            </button>
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-outline-warning w-100 p-3 shadow-sm fw-bold d-flex flex-column align-items-center justify-content-center gap-2 transition-all" id="btnProducts" onclick="switchChart('products')">
+                <i class="fa fa-fire fa-2x"></i>
+                <span>🔥 Top Productos Vendidos</span>
+            </button>
         </div>
     </div>
 
-    <!-- Charts Row 2 -->
-    <div class="row g-4">
-        <!-- Chart 3: Top Products Sold (Horizontal Bar Chart) -->
-        <div class="col-12">
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0">🔥 Top 5 Productos Más Vendidos - Cantidad (Integrante 3)</h5>
+    <!-- Loading Spinner (Micro-animation) -->
+    <div id="chartSpinner" class="text-center py-5 d-none">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Cargando análisis...</span>
+        </div>
+        <p class="mt-2 text-muted fw-semibold">Procesando datos del servidor...</p>
+    </div>
+
+    <!-- Chart Container Panel -->
+    <div id="chartPanel" class="card shadow-sm border-0 p-4">
+        <!-- 1. STOCK CHART PANEL -->
+        <div id="panelStock" class="chart-panel-item">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <h4 class="fw-bold text-primary mb-3">📦 Análisis del Stock Físico por Categoría</h4>
+                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 350px;">
+                        <canvas id="stockChart" style="max-height: 320px; width: 100%;"></canvas>
+                    </div>
                 </div>
-                <div class="card-body d-flex flex-column justify-content-center align-items-center" style="min-height: 350px;">
-                    <canvas id="productsChart" style="max-height: 300px; width: 100%;"></canvas>
+                <div class="col-lg-5">
+                    <h5 class="fw-bold mb-3">📋 Tabla de Porcentajes y Totales</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th class="text-center">Total (Uds)</th>
+                                    <th class="text-center">Porcentaje (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableStockBody"></tbody>
+                            <tfoot class="table-secondary fw-bold">
+                                <tr>
+                                    <td>Total Global</td>
+                                    <td class="text-center" id="totalStockVal">0</td>
+                                    <td class="text-center">100%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="card border-primary bg-light mt-4">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold text-primary"><i class="fa fa-info-circle"></i> Informe de Negocio (Stock)</h6>
+                            <p class="card-text text-justify" style="font-size: 0.95rem; line-height: 1.5;" id="reportStockText"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. SALES CHART PANEL -->
+        <div id="panelSales" class="chart-panel-item d-none">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <h4 class="fw-bold text-success mb-3">💰 Distribución de Ventas Totales por Cliente</h4>
+                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 350px;">
+                        <canvas id="salesChart" style="max-height: 320px; width: 100%;"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <h5 class="fw-bold mb-3">📋 Tabla de Porcentajes y Totales</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th class="text-end">Monto Total</th>
+                                    <th class="text-center">Porcentaje (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableSalesBody"></tbody>
+                            <tfoot class="table-secondary fw-bold">
+                                <tr>
+                                    <td>Ingresos Totales</td>
+                                    <td class="text-end text-success" id="totalSalesVal">$0.00</td>
+                                    <td class="text-center">100%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="card border-success bg-light mt-4">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold text-success"><i class="fa fa-info-circle"></i> Informe de Negocio (Ventas)</h6>
+                            <p class="card-text text-justify" style="font-size: 0.95rem; line-height: 1.5;" id="reportSalesText"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. TOP PRODUCTS CHART PANEL -->
+        <div id="panelProducts" class="chart-panel-item d-none">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <h4 class="fw-bold text-warning mb-3">🔥 Rotación: Top Productos más Vendidos</h4>
+                    <div class="bg-light p-3 rounded d-flex justify-content-center align-items-center" style="min-height: 350px;">
+                        <canvas id="productsChart" style="max-height: 320px; width: 100%;"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <h5 class="fw-bold mb-3">📋 Tabla de Porcentajes y Totales</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Producto</th>
+                                    <th class="text-center">Unidades</th>
+                                    <th class="text-center">Porcentaje (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableProductsBody"></tbody>
+                            <tfoot class="table-secondary fw-bold">
+                                <tr>
+                                    <td>Unidades Totales</td>
+                                    <td class="text-center" id="totalProductsVal">0</td>
+                                    <td class="text-center">100%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="card border-warning bg-light mt-4">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold text-warning"><i class="fa fa-info-circle"></i> Informe de Negocio (Rotación)</h6>
+                            <p class="card-text text-justify" style="font-size: 0.95rem; line-height: 1.5;" id="reportProductsText"></p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Load Chart.js CDN -->
+<!-- Load Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // Chart 1: Stock by Category
-        const stockCtx = document.getElementById('stockChart').getContext('2d');
-        const stockLabels = {{ stock_labels|tojson }};
-        const stockValues = {{ stock_values|tojson }};
+    // Raw Data injected from Python
+    const stockLabels = {{ stock_labels|tojson }};
+    const stockValues = {{ stock_values|tojson }};
+    
+    const salesLabels = {{ sales_labels|tojson }};
+    const salesValues = {{ sales_values|tojson }};
+    
+    const productsLabels = {{ products_labels|tojson }};
+    const productsValues = {{ products_values|tojson }};
 
-        new Chart(stockCtx, {
+    // Calculate totals
+    const totalStock = stockValues.reduce((a, b) => a + b, 0);
+    const totalSales = salesValues.reduce((a, b) => a + b, 0);
+    const totalProducts = productsValues.reduce((a, b) => a + b, 0);
+
+    document.addEventListener("DOMContentLoaded", function() {
+        // Initialize Tables & Reports
+        renderStockData();
+        renderSalesData();
+        renderProductsData();
+
+        // Render Chart.js
+        initStockChart();
+        initSalesChart();
+        initProductsChart();
+    });
+
+    // 1. Switch Chart Logic with Micro-animation
+    function switchChart(type) {
+        // Toggle Active Button
+        document.getElementById('btnStock').classList.toggle('active', type === 'stock');
+        document.getElementById('btnSales').classList.toggle('active', type === 'sales');
+        document.getElementById('btnProducts').classList.toggle('active', type === 'products');
+
+        // Show Spinner
+        const chartPanel = document.getElementById('chartPanel');
+        const chartSpinner = document.getElementById('chartSpinner');
+        
+        chartPanel.classList.add('d-none');
+        chartSpinner.classList.remove('d-none');
+
+        // Simulate short delay for premium UX transition
+        setTimeout(() => {
+            chartSpinner.classList.add('d-none');
+            chartPanel.classList.remove('d-none');
+
+            // Hide/Show correct panels
+            document.getElementById('panelStock').classList.toggle('d-none', type !== 'stock');
+            document.getElementById('panelSales').classList.toggle('d-none', type !== 'sales');
+            document.getElementById('panelProducts').classList.toggle('d-none', type !== 'products');
+        }, 300);
+    }
+
+    // 2. Data Rendering functions
+    function renderStockData() {
+        // Table
+        document.getElementById('totalStockVal').innerText = totalStock;
+        const tbody = document.getElementById('tableStockBody');
+        tbody.innerHTML = '';
+        stockLabels.forEach((label, i) => {
+            const val = stockValues[i];
+            const pct = totalStock > 0 ? ((val / totalStock) * 100).toFixed(2) : 0;
+            tbody.innerHTML += `
+                <tr>
+                    <td class="fw-semibold">${label}</td>
+                    <td class="text-center">${val}</td>
+                    <td class="text-center fw-bold text-primary">${pct}%</td>
+                </tr>
+            `;
+        });
+
+        // Business Report
+        let report = `El análisis de stock físico revela que la categoría con mayor stock es <strong>${stockLabels[stockValues.indexOf(Math.max(...stockValues))]}</strong>, representando el <strong>${((Math.max(...stockValues) / totalStock) * 100).toFixed(2)}%</strong> del inventario de la tienda. Por otro lado, la menor cantidad se concentra en <strong>${stockLabels[stockValues.indexOf(Math.min(...stockValues))]}</strong> con <strong>${((Math.min(...stockValues) / totalStock) * 100).toFixed(2)}%</strong>. Esto sugiere un esquema de stock optimizado enfocado en mantener baja rotación y alta rentabilidad en componentes costosos y alta disponibilidad de periféricos.`;
+        document.getElementById('reportStockText').innerHTML = report;
+    }
+
+    function renderSalesData() {
+        // Table
+        document.getElementById('totalSalesVal').innerText = `$${totalSales.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        const tbody = document.getElementById('tableSalesBody');
+        tbody.innerHTML = '';
+        salesLabels.forEach((label, i) => {
+            const val = salesValues[i];
+            const pct = totalSales > 0 ? ((val / totalSales) * 100).toFixed(2) : 0;
+            tbody.innerHTML += `
+                <tr>
+                    <td class="fw-semibold">${label}</td>
+                    <td class="text-end text-success fw-semibold">$${val.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                    <td class="text-center fw-bold text-success">${pct}%</td>
+                </tr>
+            `;
+        });
+
+        // Business Report
+        let report = `El total acumulado de ventas alcanza los <strong>$${totalSales.toLocaleString('en-US', {minimumFractionDigits: 2})}</strong>. El principal comprador es <strong>${salesLabels[salesValues.indexOf(Math.max(...salesValues))]}</strong>, responsable de un <strong>${((Math.max(...salesValues) / totalSales) * 100).toFixed(2)}%</strong> de la facturación total. La distribución muestra una contribución equilibrada entre los clientes, lo que asegura ingresos estables sin depender de un único nicho de mercado.`;
+        document.getElementById('reportSalesText').innerHTML = report;
+    }
+
+    function renderProductsData() {
+        // Table
+        document.getElementById('totalProductsVal').innerText = totalProducts;
+        const tbody = document.getElementById('tableProductsBody');
+        tbody.innerHTML = '';
+        productsLabels.forEach((label, i) => {
+            const val = productsValues[i];
+            const pct = totalProducts > 0 ? ((val / totalProducts) * 100).toFixed(2) : 0;
+            tbody.innerHTML += `
+                <tr>
+                    <td class="fw-semibold">${label}</td>
+                    <td class="text-center">${val}</td>
+                    <td class="text-center fw-bold text-warning">${pct}%</td>
+                </tr>
+            `;
+        });
+
+        // Business Report
+        let report = `El volumen histórico analizado para los top productos registra <strong>${totalProducts} unidades vendidas</strong>. El hardware más demandado de la tienda es <strong>${productsLabels[productsValues.indexOf(Math.max(...productsValues))]}</strong> con un total de <strong>${Math.max(...productsValues)} unidades</strong>. Se aconseja incrementar los niveles de reaprovisionamiento de este artículo para asegurar la continuidad comercial y evitar pérdidas de ventas por falta de disponibilidad.`;
+        document.getElementById('reportProductsText').innerHTML = report;
+    }
+
+    // 3. Chart Initialization functions
+    function initStockChart() {
+        const ctx = document.getElementById('stockChart').getContext('2d');
+        new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: stockLabels,
                 datasets: [{
-                    label: 'Unidades Disponibles',
+                    label: 'Stock Físico (Uds)',
                     data: stockValues,
                     backgroundColor: [
                         'rgba(54, 162, 235, 0.75)',
                         'rgba(75, 192, 192, 0.75)',
                         'rgba(153, 102, 255, 0.75)',
-                        'rgba(255, 159, 64, 0.75)',
-                        'rgba(255, 99, 132, 0.75)'
+                        'rgba(255, 159, 64, 0.75)'
                     ],
                     borderColor: [
                         'rgba(54, 162, 235, 1)',
                         'rgba(75, 192, 192, 1)',
                         'rgba(153, 102, 255, 1)',
-                        'rgba(255, 159, 64, 1)',
-                        'rgba(255, 99, 132, 1)'
+                        'rgba(255, 159, 64, 1)'
                     ],
                     borderWidth: 1.5
                 }]
@@ -92,7 +318,16 @@
             options: {
                 responsive: true,
                 plugins: {
-                    legend: { display: false }
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const val = context.raw;
+                                const pct = ((val / totalStock) * 100).toFixed(2);
+                                return ` Cantidad: ${val} uds (${pct}%)`;
+                            }
+                        }
+                    }
                 },
                 scales: {
                     y: {
@@ -102,14 +337,12 @@
                 }
             }
         });
+    }
 
-        // Chart 2: Total Spent by Client
-        const salesCtx = document.getElementById('salesChart').getContext('2d');
-        const salesLabels = {{ sales_labels|tojson }};
-        const salesValues = {{ sales_values|tojson }};
-
-        new Chart(salesCtx, {
-            type: 'pie',
+    function initSalesChart() {
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
             data: {
                 labels: salesLabels,
                 datasets: [{
@@ -117,36 +350,34 @@
                     backgroundColor: [
                         'rgba(46, 204, 113, 0.85)',
                         'rgba(155, 89, 182, 0.85)',
-                        'rgba(52, 152, 219, 0.85)',
-                        'rgba(241, 196, 15, 0.85)',
-                        'rgba(230, 126, 34, 0.85)'
-                    ]
+                        'rgba(52, 152, 219, 0.85)'
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
                 plugins: {
-                    legend: {
-                        position: 'bottom'
-                    },
+                    legend: { position: 'bottom' },
                     tooltip: {
                         callbacks: {
                             label: function(context) {
-                                return ` ${context.label}: $${context.raw.toFixed(2)}`;
+                                const val = context.raw;
+                                const pct = ((val / totalSales) * 100).toFixed(2);
+                                return ` Ventas: $${val.toFixed(2)} (${pct}%)`;
                             }
                         }
                     }
                 }
             }
         });
+    }
 
-        // Chart 3: Top Products Sold (Horizontal Bar Chart)
-        const productsCtx = document.getElementById('productsChart').getContext('2d');
-        const productsLabels = {{ products_labels|tojson }};
-        const productsValues = {{ products_values|tojson }};
-
-        new Chart(productsCtx, {
-            type: 'index' in Chart.defaults ? 'bar' : 'bar', // We will set indexAxis: 'y' for horizontal bar
+    function initProductsChart() {
+        const ctx = document.getElementById('productsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
             data: {
                 labels: productsLabels,
                 datasets: [{
@@ -158,10 +389,19 @@
                 }]
             },
             options: {
-                indexAxis: 'y', // This makes the bar chart horizontal
+                indexAxis: 'y', // Horizontal
                 responsive: true,
                 plugins: {
-                    legend: { display: false }
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const val = context.raw;
+                                const pct = ((val / totalProducts) * 100).toFixed(2);
+                                return ` Ventas: ${val} uds (${pct}%)`;
+                            }
+                        }
+                    }
                 },
                 scales: {
                     x: {
@@ -171,6 +411,38 @@
                 }
             }
         });
-    });
+    }
 </script>
+
+<style>
+    /* Premium hover effects and button styles */
+    .transition-all {
+        transition: all 0.25s ease-in-out;
+    }
+    .btn-outline-primary:hover, .btn-outline-primary.active {
+        background-color: #0d6efd;
+        color: #fff;
+        transform: translateY(-3px);
+    }
+    .btn-outline-success:hover, .btn-outline-success.active {
+        background-color: #198754;
+        color: #fff;
+        transform: translateY(-3px);
+    }
+    .btn-outline-warning:hover, .btn-outline-warning.active {
+        background-color: #ffc107;
+        color: #212529;
+        transform: translateY(-3px);
+    }
+    .chart-panel-item {
+        animation: fadeIn 0.4s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .text-justify {
+        text-align: justify;
+    }
+</style>
 {% endblock %}
